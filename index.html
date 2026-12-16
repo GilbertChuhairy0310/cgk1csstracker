@@ -90,11 +90,12 @@ const SUPABASE_URL='https://hysufmertphhmpogdvep.supabase.co';
 const SUPABASE_KEY='sb_publishable_jBAar5nE-kjT9I1AcerdFA_n82y31_6';
 const KEYS=['energ-v3','ugcwt-v2','ugel-v1'];            // the three data sets the dashboards save
 const PREF={'energ-v3':['night'],'ugcwt-v2':['sel']};     // view settings kept per browser, not shared
+const DEV_ROLE=null; // PREVIEW SWITCH: keep null for the real website. For a login-free preview use 'admin', 'editor' or 'viewer'.
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-if(!window.supabase){$('gbox').innerHTML='<h2>Cannot load</h2><p class="sub">The login library could not be downloaded. Check your internet connection and reload.</p>';return}
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+if(!window.supabase&&!DEV_ROLE){$('gbox').innerHTML='<h2>Cannot load</h2><p class="sub">The login library could not be downloaded. Check your internet connection and reload.</p>';return}
+const sb=window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
 const isRecovery=/type=recovery/.test(location.hash);
 let me=null,started=false,entering=false,recovering=false;
 const canEdit=()=>!!me&&(me.role==='editor'||me.role==='admin');
@@ -124,7 +125,7 @@ window.DB={
  set(k,v){let o;try{o=JSON.parse(v)}catch(e){return}
   (PREF[k]||[]).forEach(n=>{if(n in o)lsSet(pk(k,n),JSON.stringify(o[n]))});
   cache[k]=JSON.stringify(strip(k,o));
-  if(!canEdit())return;                      // view-only accounts never write
+  if(!canEdit()||DEV_ROLE)return;            // view-only accounts never write; preview mode never saves
   clearTimeout(timers[k]);timers[k]=setTimeout(()=>{timers[k]=0;push(k)},500);status('Saving…')}
 };
 async function push(k){
@@ -171,7 +172,7 @@ function msgView(title,text){
  $('gbox').innerHTML='<h2>'+esc(title)+'</h2><p class="sub">'+text+'</p><button class="go" id="a_chk">Check again</button><div class="links"><a id="a_out">Sign out</a></div>';
  $('a_chk').onclick=()=>enter();$('a_out').onclick=signOut}
 const pending=()=>msgView('Waiting for approval','Your account <b>'+esc(me.email)+'</b> is created, but an admin has not given you access yet. Ask them to set you as Viewer or Editor, then check again.');
-async function signOut(){try{await flush()}catch(e){}await sb.auth.signOut();location.reload()}
+async function signOut(){if(DEV_ROLE){toast('Preview mode: there is no login');return}try{await flush()}catch(e){}await sb.auth.signOut();location.reload()}
 
 /* ---------- after login ---------- */
 async function enter(){
@@ -196,12 +197,12 @@ async function enter(){
  finally{entering=false}
 }
 
-const BLOCK='button[data-a="A"],button[data-a="B"],button[data-s],g[data-s],#go,#ego';
+const BLOCK='button[data-a="A"],button[data-a="B"],button[data-s],g[data-s],#go,#goA,#goB,#ego';
 const ADMIN='button[data-a="reset"],#grs';
 function applyPerms(){
  if(!canEdit()){
   document.querySelectorAll('input,select,textarea').forEach(el=>{el.disabled=true});
-  document.querySelectorAll('button[data-a="A"],button[data-a="B"],button[data-s],#go,#ego').forEach(b=>{b.disabled=true});
+  document.querySelectorAll('button[data-a="A"],button[data-a="B"],button[data-s],#go,#goA,#goB,#ego').forEach(b=>{b.disabled=true});
  }
  if(me.role!=='admin')document.querySelectorAll(ADMIN).forEach(b=>{b.disabled=true});
 }
@@ -213,6 +214,7 @@ function guard(e){
  if(!canEdit()){stop(e);toast('View-only account: you cannot change data.')}
 }
 async function users(){
+ if(DEV_ROLE){toast('Preview mode: user list needs the real login');return}
  const d=$('udlg');d.innerHTML='<p>Loading…</p>';if(!d.open)d.showModal();
  const r=await sb.from('profiles').select('id,email,full_name,role,created_at').order('created_at',{ascending:true});
  if(r.error){d.innerHTML='<p>'+esc(r.error.message)+'</p><button id="u_x">Close</button>';$('u_x').onclick=()=>d.close();return}
@@ -232,6 +234,7 @@ function start(migrate){
  document.body.classList.add('in',ed?'can-edit':'view-only');
  $('wname').textContent=name;
  $('who').innerHTML='<span id="sync"></span><span class="role '+me.role+'">'+me.role+(ed?'':' · view only')+'</span><span><i>'+esc(name.charAt(0).toUpperCase())+'</i>'+esc(name)+'</span>'+(ad?'<button class="hb" id="h_users">Manage users</button>':'')+'<button class="hb" id="h_ref">Refresh</button><button class="hb" id="h_out">Sign out</button>';
+ const hh=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');hh();addEventListener('resize',hh);addEventListener('load',hh);
  $('h_out').onclick=signOut;$('h_ref').onclick=()=>flush().then(()=>location.reload());if(ad)$('h_users').onclick=users;
  // run the dashboards now that we know who the user is and their data is loaded
  Array.from(document.querySelectorAll('script[data-app]')).forEach(o=>{const s=document.createElement('script');s.textContent=o.textContent;document.body.appendChild(s)});
@@ -241,6 +244,13 @@ function start(migrate){
  addEventListener('pagehide',()=>{flush()});
 }
 
+/* ---------- preview mode (no login, nothing saved) ---------- */
+if(DEV_ROLE){
+ me={id:'dev',email:'preview@local',full_name:'Preview',role:DEV_ROLE};
+ const run=()=>{start([]);status('Not saved (preview)');$('who').insertAdjacentHTML('afterbegin','<span class="role" style="background:#fde68a;color:#7c2d12">PREVIEW · no login</span>')};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+ return;
+}
 /* ---------- boot ---------- */
 sb.auth.onAuthStateChange(ev=>{
  if(ev==='SIGNED_OUT'&&started)location.reload();
@@ -255,11 +265,49 @@ sb.auth.onAuthStateChange(ev=>{
 })();
 </script>
 <!-- ===== END LOGIN + ROLES ===== -->
+<style id="energ-css">
+#dlg{position:fixed;inset:auto 16px 16px auto;margin:0;width:min(340px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;z-index:60;box-shadow:0 12px 40px rgba(8,16,32,.4)}
+#dlg h3 small{font-weight:400;color:var(--mute);font-size:12px;margin-left:8px}
+#dlg select,#dlg input[type=date]{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 6px;max-width:190px}
+#dlg .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
+#dlg .row label{margin:0}
+#dlg .why{font-size:12px;color:var(--mute);margin:10px 0}
+#dlg .why b{color:var(--ink)}
+header{position:sticky;top:0;z-index:50}
+nav{position:fixed;left:0;top:var(--hh,52px);bottom:0;width:220px;overflow-y:auto;z-index:40}
+main{margin-left:220px}
+@media(max-width:700px){nav{position:static;width:auto}main{margin-left:0}}
+#s{width:1000px;min-width:0;margin:0 auto}
+#leg{margin:6px 0 12px;font-size:13px;color:var(--ink)}
+#leg>summary{cursor:pointer;font-weight:600;padding:4px 0;color:var(--mute);list-style:none}
+#leg>summary::-webkit-details-marker{display:none}
+#leg>summary::before{content:'\25B8  '}
+#leg[open]>summary::before{content:'\25BE  '}
+#leg>summary span{font-weight:400;font-size:12px}
+#legclr{margin:0 0 0 10px;padding:2px 10px;font-size:12px}
+#legc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:6px}
+.lgc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.lgc h4{margin:0 0 7px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.lgc p{margin:6px 0 0;font-size:11px;color:var(--mute)}
+button.chip{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 4px;padding:4px 8px;font-size:12px;text-align:left;background:transparent;border:1px solid transparent;border-radius:8px;color:var(--ink)}
+button.chip:hover{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+button.chip.on{background:color-mix(in srgb,var(--acc) 16%,transparent);border-color:var(--acc);font-weight:600}
+button.chip span{flex:1}
+button.chip b{font-weight:600;color:var(--mute);background:var(--line);border-radius:99px;padding:0 7px;font-size:11px}
+.sym{font-style:normal;font-size:16px;line-height:1;width:24px;text-align:center;flex:none}
+.sym.se{font-size:11px;font-weight:700;color:#0e9aa7}.sym.se.off{opacity:.4}
+.bar{display:inline-block;width:24px;height:6px;border-radius:3px;flex:none}
+.n.dim{opacity:.16}
+button#goA:not(:disabled){background:var(--A);border-color:var(--A);color:#fff}
+button#goB:not(:disabled){background:var(--B);border-color:var(--B);color:#111}
+.kstar{color:#111;text-shadow:0 0 2px var(--ink),0 0 1px var(--ink)}
+</style>
+
 <header><b>CGK1 Project Tracker</b><span id="who" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"></span></header><div id="app"><nav><p>Welcome, <b id="wname"></b></p><a href="#home" id="lh">Home</a><a href="#energization" id="le">CGK1 CSS Energization</a><a href="#ugcwt" id="lu">UGCWT</a><a href="#ugel" id="lg">UGCWT Electrical</a><div style="padding:12px 16px 4px;color:#8b93a3;font-size:12px">SCHEDULE</div><a href="#schedule" id="ls">CSS schedule</a><a href="#sched-elec" id="lx">UGCWT electrical schedule</a></nav><main><section id="ph"><h1>Home</h1><div class="cards" id="cards"></div></section><section id="pe" hidden><h1>CGK1 CSS energization</h1>
 <div id="bar"></div>
-<div id="leg"><span style="color:#e53935">★</span> Pending RFIT/CX2 &nbsp; <span style="color:#f2a900">★</span> Busduct ready &nbsp; <span style="color:#23c45e">★</span> Energized to MSB &nbsp; <span style="color:var(--A)">▬</span> Live from SUDB A &nbsp; <span style="color:var(--B)">▬</span> Live from SUDB B &nbsp; <span style="color:var(--dead)">▬</span> Not energized &nbsp; ⊘ Open point. Planning view only, not for switching.</div>
-<div id="wrap"><svg id="s" viewBox="0 0 1200 880"></svg></div>
-</section><section id="ps" hidden><h1>CSS schedule</h1><p>Fill in target dates here. They show on the CGK1 CSS Energization page.</p><div style="overflow-x:auto"><table id="tb"></table></div></section><section id="pu" hidden><h1>UGCWT: HVAC pump room</h1><p>Isometric view from drawing CSD-5409.1. The grey and white room and electrical items stay fixed. Scroll to zoom, drag to move.</p>
+<details id="leg" open><summary>Legend <span>· click an item to highlight those CSS</span> <button type="button" id="legclr" hidden>Clear highlight ✕</button></summary><div id="legc" class="lg"></div></details>
+<div id="wrap"><svg id="s" viewBox="0 0 1280 880"></svg></div>
+</section><section id="ps" hidden><h1>CSS schedule</h1><p>Fill in dates here, or click a CSS box on the CGK1 CSS Energization page and enter them there. Both places edit the same dates.</p><div style="overflow-x:auto"><table id="tb"></table></div></section><section id="pu" hidden><h1>UGCWT: HVAC pump room</h1><p>Isometric view from drawing CSD-5409.1. The grey and white room and electrical items stay fixed. Scroll to zoom, drag to move.</p>
 <div id="ug" style="display:flex;gap:12px;flex-wrap:wrap;margin:12px 0"><div id="ugl" style="width:270px"></div><div id="ugv" style="flex:1;min-width:300px;height:70vh;overflow:hidden;border:1px solid var(--dead);border-radius:8px;position:relative;touch-action:none;background:#fff"><div id="ugs" style="position:absolute;left:0;top:0;transform-origin:0 0"></div></div></div>
 <h3>Sleeve index (HVAC tank, from layout drawing 5407-701)</h3><div style="overflow-x:auto"><table id="slt"></table></div><p>Pipe groups are detected from the drawing's actual colors, not its legend, so check them against the drawing.</p></section>
 <section id="pg" hidden><h1>UGCWT Electrical</h1><div id="gbar"></div><p>Power routing of the CUGWT pump room. A panel can be energized only when its upstream is live and its incoming cable has all 7 checks done. Loads fed by two boards switch over by ATS. Planning view only, not for switching.</p><div style="overflow-x:auto"><svg id="gs" viewBox="0 0 1200 960" style="min-width:1000px"></svg></div></section>
@@ -296,9 +344,12 @@ const P=[['bd','Busduct ready'],['eb','Schneider extension busbar ready'],['ea',
 const F=[['bd','Busduct'],['eb','Ext. busbar'],['ea','Earthing'],['cx','CxL2'],['en','CSS target'],['msb','MSB target'],['act','CSS actual']];
 const SAVED=null;
 const SE=' 13 14 16 06 05 18 19 21 24 15 ';
+const P1=' 13 14 16 18 020 21 24 ';
+const PC=['','#8e24aa','#1e88e5','#6d4c41'];
 const init=()=>SAVED?JSON.parse(JSON.stringify(SAVED)):({A:0,B:1,night:0,ta:'2026-12-16',n:D.split('\n').map(l=>{const [id,r,bd,sc,src,msb,date,load]=l.split('|'),up=src=='B'?1:0,m=date.match(/\d+/),day=m?`2026-${date.includes('Nov')?11:12}-${m[0].padStart(2,'0')}`:'';
- return{id,r:+r,pend:bd==1?1:0,ok:{bd:bd==2||up?1:0,eb:SE.includes(' '+id+' ')?1:0,ea:up,cx:up},t:{en:up?'':day,act:up?day:''},src,msb:+msb,load}})});
+ return{id,r:+r,p:P1.includes(' '+id+' ')?1:0,pend:bd==1?1:0,ok:{bd:bd==2||up?1:0,eb:SE.includes(' '+id+' ')?1:0,ea:up,cx:up},t:{en:up?'':day,act:up?day:''},src,msb:+msb,load}})});
 const K='energ-v3';let S=init();try{const o=JSON.parse(DB.get(K));if(o&&o.stamp==S.stamp)S=o}catch(e){}
+S.n.forEach(d=>{if(d.p===undefined)d.p=P1.includes(' '+d.id+' ')?1:0});
 const fmt=v=>v?new Date(v+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'';
 const save=()=>{try{DB.set(K,JSON.stringify(S))}catch(e){}};
 const ring=r=>S.n.filter(d=>d.r==r),GEN=[5,3,1,6,4,2];
@@ -318,6 +369,23 @@ function cssRm(d){const miss=P.filter(p=>!d.ok[p[0]]).map(p=>PS[p[0]]);
  if(d.src)return['live',[d.msb?'Energized to MSB':'Energized · MSB pending']];
  if(miss.length)return['',wrapT(['Pending:',...miss.map((x,i)=>x+(i<miss.length-1?',':''))],21,3)];
  return['ok',feed(d)?['Ready for energization']:['Ready for energization','awaiting upstream']]}
+let LF='';
+const stc=d=>d.msb?'g':d.ok.bd?'o':d.pend?'r':'k';
+function lfMatch(d,f){const[k,v]=f.split(':');return k=='st'?stc(d)==v:k=='se'?(v=='1')==!!d.ok.eb:k=='p'?d.p==+v:k=='src'?(v=='-'?!d.src:d.src==v):true}
+function renderLeg(){
+ const cnt=f=>S.n.filter(d=>lfMatch(d,f)).length,
+ chip=(f,sym,label)=>`<button type="button" class="chip${LF==f?' on':''}" data-f="${f}">${sym}<span>${label}</span><b>${cnt(f)}</b></button>`,
+ star=c=>`<i class="sym" style="color:${c}">★</i>`;
+ document.getElementById('legc').innerHTML=
+ `<div class="lgc"><h4>Busduct status</h4>${chip('st:k','<i class="sym kstar">★</i>','Under construction')}${chip('st:r',star('#e53935'),'Pending RFIT')}${chip('st:o',star('#f2a900'),'Ready')}${chip('st:g',star('#23c45e'),'Energized to MSB')}</div>`+
+ `<div class="lgc"><h4>Extension busbar</h4>${chip('se:1','<i class="sym se">S.E</i>','Done')}${chip('se:0','<i class="sym se off">S.E</i>','Not done')}<p>S.E = Schneider extension busbar. Shown beside the box when done.</p></div>`+
+ `<div class="lgc"><h4>Priority (bar on top of box)</h4>${[1,2,3].map(n=>chip('p:'+n,`<i class="bar" style="background:${PC[n]}"></i>`,'P'+n)).join('')}</div>`+
+ `<div class="lgc"><h4>Power</h4>${chip('src:A','<i class="bar" style="background:var(--A)"></i>','Live from SUDB A')}${chip('src:B','<i class="bar" style="background:var(--B)"></i>','Live from SUDB B')}${chip('src:-','<i class="bar" style="background:var(--dead)"></i>','Not energized')}<p>⊘ Open point. Planning view only, not for switching.</p></div>`;
+ document.getElementById('legclr').hidden=!LF}
+function applyLF(){s.querySelectorAll('g.n').forEach(g=>{const d=S.n.find(x=>x.id==g.dataset.id);g.classList.toggle('dim',!!LF&&!lfMatch(d,LF))});renderLeg()}
+document.getElementById('leg').addEventListener('click',e=>{
+ if(e.target.closest('#legclr')){e.preventDefault();e.stopPropagation();LF='';applyLF();return}
+ const b=e.target.closest('.chip');if(b){LF=LF==b.dataset.f?'':b.dataset.f;applyLF()}});
 function draw(){solve();save();
  document.documentElement.className=S.night?'night':'';
  const on=S.n.filter(d=>d.src).length;
@@ -325,27 +393,48 @@ function draw(){solve();save();
  let h=`<text x="370" y="20">GROUND FLOOR</text><text x="830" y="20">LOWER ROOF</text><path d="M500 30V875" stroke="var(--dead)" stroke-dasharray="6"/>`;
  for(const [k,x] of [['A',100],['B',1120]])h+=`<rect class="bus${S[k]?k:''}" x="${x}" y="40" width="20" height="800" rx="4" fill="var(--${S[k]?k:'dead'})"/><text x="${x+10}" y="860">SUDB ${k}</text>`;
  for(let r=1;r<7;r++){const a=ring(r),y=r*138-48,xs=a.map((d,i)=>i<2?220+i*180:a.length==5?[640,810,980][i-2]:[700,980][i-2]);
-  h+=`<text x="50" y="${y}">Ring ${r}</text><text x="50" y="${y+16}">Gen blk ${GEN[r-1]}</text>`;
+  h+=`<text x="50" y="${y}">Ring ${r}</text><text x="50" y="${y+16}">Gen blk ${GEN[r-1]}</text><text x="1215" y="${y}">Ring ${r}</text><text x="1215" y="${y+16}">Gen Yard</text>`;
   for(let i=0;i<=a.length;i++){const x1=i?xs[i-1]:120,x2=i<a.length?xs[i]:1120,l=i?a[i-1].src:S.A?'A':'',q=i<a.length?a[i].src:S.B?'B':'',c=l&&l==q?l:'',p=`M${x1} ${y}H${x2}`;
    h+=`<path class="w ${c}" d="${p}"/>`;if(c)h+=`<path class="flow ${c=='B'?'rev':''}" d="${p}"/>`;
    if(l=='A'&&q=='B')h+=`<text x="${(x1+x2)/2}" y="${y+6}" style="font-size:22px">⊘</text>`}
-  a.forEach((d,i)=>{const x=xs[i],[rc,rl]=cssRm(d),star=d.msb?'#23c45e':d.ok.bd?'#f2a900':d.pend?'#e53935':'';
-   h+=`<g class="n" data-id="${d.id}" tabindex="0"><text x="${x}" y="${y-38}">${d.src&&d.t.act?'E '+fmt(d.t.act):'T '+(fmt(d.t.en)||'Dec')}</text><rect class="${d.src}" x="${x-68}" y="${y-32}" width="136" height="80" rx="8"/><text x="${x}" y="${y-12}" style="font-weight:700;font-size:15px">CSS-${d.id}</text><text class="st ${d.src?'on':''}" x="${x}" y="${y+4}">${d.src?'● LIVE':'○ OFF'} · ${P.filter(p=>d.ok[p[0]]).length}/4</text>${rl.map((t,j)=>`<text class="rm ${rc}" x="${x}" y="${y+19+j*11}">${t}</text>`).join('')}<text x="${x}" y="${y+64}">${d.load}</text><text x="${x}" y="${y+78}">${[' 13 14 16 18 020 21 24 '.includes(' '+d.id+' ')?'P1':'',d.ok.eb?'S.E':''].filter(Boolean).join(' · ')}</text>${star?`<text x="${x-82}" y="${y-8}" style="fill:${star};font-size:26px">★</text>`:''}</g>`})}
- s.innerHTML=h}
-function open(id){const d=S.n.find(x=>x.id==id),f=feed(d),why=P.filter(p=>!d.ok[p[0]]).map(p=>'Missing: '+p[1]);
- if(!f)why.push('No power: energize the incomer and the CSS before it');
- dlg.innerHTML=`<h3>CSS-${d.id} (${d.load})</h3>${P.map(([k,n])=>`<label><input type="checkbox" data-k="${k}" ${d.ok[k]?'checked':''} ${d.src?'disabled':''}> ${n}</label>`).join('')}<p>${d.src?'Live from SUDB '+d.src+'. De-energizing also drops any CSS fed through it.':why.join('<br>')||'Ready to energize from SUDB '+f}</p><button id="go" ${d.src||!why.length?'':'disabled'}>${d.src?'De-energize CSS':'Energize CSS'}</button><label><input type="checkbox" id="msb" ${d.msb?'checked':''} ${d.src?'':'disabled'}> MSB energized</label><button id="x">Close</button>`;
- if(!dlg.open)dlg.showModal();
+  a.forEach((d,i)=>{const x=xs[i],[rc,rl]=cssRm(d),st=d.msb?['#23c45e','Energized to MSB']:d.ok.bd?['#f2a900','Busduct ready']:d.pend?['#e53935','Pending RFIT']:['#111','Busduct under construction'],star=st[0];
+   h+=`<g class="n${LF&&!lfMatch(d,LF)?' dim':''}" data-id="${d.id}" tabindex="0"><text x="${x}" y="${y-38}">${d.src&&d.t.act?'E '+fmt(d.t.act):'T '+(fmt(d.t.en)||'Dec')}</text><rect class="${d.src}" x="${x-68}" y="${y-32}" width="136" height="80" rx="8"/>${d.p?`<rect x="${x-60}" y="${y-29}" width="120" height="5" rx="2.5" fill="${PC[d.p]}"><title>Priority P${d.p}</title></rect>`:''}<text x="${x}" y="${y-12}" style="font-weight:700;font-size:15px">CSS-${d.id}</text><text class="st ${d.src?'on':''}" x="${x}" y="${y+4}">${d.src?'● LIVE':'○ OFF'} · ${P.filter(p=>d.ok[p[0]]).length}/4</text>${rl.map((t,j)=>`<text class="rm ${rc}" x="${x}" y="${y+19+j*11}">${t}</text>`).join('')}<text x="${x}" y="${y+64}">${d.load}</text>${`<text x="${x-82}" y="${y-8}" style="fill:${star};font-size:26px${star=='#111'?';stroke:var(--ink);stroke-width:.7px':''}"><title>${st[1]}</title>★</text>`}${d.ok.eb?`<text x="${x-82}" y="${y+28}" style="fill:#0e9aa7;font-size:12px;font-weight:700"><title>S.E: Schneider extension busbar done</title>S.E</text>`:''}</g>`})}
+ s.innerHTML=h;renderLeg()}
+function open(id){const d=S.n.find(x=>x.id==id),a=ring(d.r),i=a.indexOf(d),prev=a[i-1],next=a[i+1],miss=P.filter(p=>!d.ok[p[0]]).map(p=>PS[p[0]]),rdy=!miss.length,
+ whyA=!S.A?'SUDB A is OFF':(i&&prev.src!='A'?'CSS-'+prev.id+' is not live from A':''),
+ whyB=!S.B?'SUDB B is OFF':(i<a.length-1&&next.src!='B'?'CSS-'+next.id+' is not live from B':''),
+ bs=d.ok.bd?2:d.pend?1:0,dv=k=>d.t[k]||'',
+ why=d.src?'Live from SUDB '+d.src+'. De-energizing also drops any CSS fed through it.':(rdy?'':'<b>Still missing:</b> '+miss.join(', ')+'<br>')+'From A: '+(whyA||'available')+'<br>From B: '+(whyB||'available'),
+ opt=(v,t,c)=>`<option value="${v}" ${c==v?'selected':''}>${t}</option>`;
+ dlg.innerHTML=`<h3>CSS-${d.id}<small>${d.load} · Ring ${d.r}</small></h3>
+<div class="row"><label>Busduct</label><select id="bds" ${d.src?'disabled':''}>${opt(0,'Under construction (black)',bs)}${opt(1,'Pending RFIT (red)',bs)}${opt(2,'Ready (orange)',bs)}</select></div>
+${P.filter(p=>p[0]!='bd').map(([k,n])=>`<label><input type="checkbox" data-k="${k}" ${d.ok[k]?'checked':''} ${d.src?'disabled':''}> ${n}</label>`).join('')}
+<div class="row"><label>Priority</label><select id="pri">${opt(0,'None',d.p)}${opt(1,'P1 (purple)',d.p)}${opt(2,'P2 (blue)',d.p)}${opt(3,'P3 (brown)',d.p)}</select></div>
+<div class="row"><label>CSS target</label><input type="date" id="dt_en" value="${dv('en')}"></div>
+<div class="row"><label>CSS actual</label><input type="date" id="dt_act" value="${dv('act')}"></div>
+<div class="row"><label>MSB target</label><input type="date" id="dt_msb" value="${dv('msb')}"></div>
+<p class="why">${why}</p>
+${d.src?'<button id="go">De-energize CSS</button>':`<button id="goA" ${rdy&&!whyA?'':'disabled'}>Energize from SUDB A</button><button id="goB" ${rdy&&!whyB?'':'disabled'}>Energize from SUDB B</button>`}
+<label><input type="checkbox" id="msb" ${d.msb?'checked':''} ${d.src?'':'disabled'}> MSB energized</label><button id="x">Close</button>`;
+ if(!dlg.open)dlg.show();
+ const q=t=>dlg.querySelector(t);
  dlg.querySelectorAll('[data-k]').forEach(c=>c.onchange=()=>{d.ok[c.dataset.k]=+c.checked;draw();open(id)});
- msb.onchange=()=>{d.msb=+msb.checked;draw()};
- go.onclick=()=>{d.src=d.src?'':f;draw();open(id)};
- x.onclick=()=>dlg.close()}
+ q('#bds').onchange=e=>{const v=+e.target.value;d.ok.bd=v==2?1:0;d.pend=v==1?1:0;draw();open(id)};
+ q('#pri').onchange=e=>{d.p=+e.target.value;draw();open(id)};
+ ['en','act','msb'].forEach(k=>{q('#dt_'+k).onchange=e=>{d.t[k]=e.target.value;draw();table()}});
+ q('#msb').onchange=e=>{d.msb=+e.target.checked;draw()};
+ const gA=q('#goA'),gB=q('#goB'),g0=q('#go');
+ if(gA)gA.onclick=()=>{d.src='A';draw();open(id)};
+ if(gB)gB.onclick=()=>{d.src='B';draw();open(id)};
+ if(g0)g0.onclick=()=>{d.src='';draw();open(id)};
+ q('#x').onclick=()=>dlg.close()}
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&dlg.open)dlg.close()});
 function table(){tb.innerHTML=`<tr><th>SUDB A</th><td><input type="date" data-id="A" value="${S.ta}"></td></tr><tr><th>CSS</th>${F.map(f=>`<th>${f[1]}</th>`).join('')}</tr>`+S.n.map(d=>`<tr><th>${d.id}</th>${F.map(([k])=>`<td><input type="date" data-id="${d.id}" data-k="${k}" value="${d.t[k]||''}"></td>`).join('')}</tr>`).join('')}
 tb.onchange=e=>{const {id,k}=e.target.dataset,v=e.target.value;if(id=='A')S.ta=v;else S.n.find(d=>d.id==id).t[k]=v;draw()};
 bar.onclick=e=>{const a=e.target.dataset.a;if(!a)return;if(a=='copy'){S.stamp=Date.now();save();const t='const SAVED='+JSON.stringify(S)+';';navigator.clipboard.writeText(t).then(()=>e.target.textContent='Copied',()=>e.target.textContent='Copy failed');return}if(a=='reset'){const n=S.night;S=init();S.night=n;table()}else S[a]=S[a]?0:1;draw()};
 s.onclick=e=>{const g=e.target.closest('.n');if(g)open(g.dataset.id)};
 s.onkeydown=e=>{if(e.key=='Enter')s.onclick(e)};
-function page(){const h=location.hash,cur=h=='#ugel'?'g':h=='#sched-elec'?'x':h=='#ugcwt'?'u':h=='#schedule'?'s':h=='#energization'?'e':'h';for(const [k,sec,a] of [['h',ph,lh],['e',pe,le],['s',ps,ls],['u',pu,lu],['g',pg,lg],['x',px,lx]]){sec.hidden=k!=cur;k==cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
+function page(){if(dlg.open)dlg.close();const h=location.hash,cur=h=='#ugel'?'g':h=='#sched-elec'?'x':h=='#ugcwt'?'u':h=='#schedule'?'s':h=='#energization'?'e':'h';for(const [k,sec,a] of [['h',ph,lh],['e',pe,le],['s',ps,ls],['u',pu,lu],['g',pg,lg],['x',px,lx]]){sec.hidden=k!=cur;k==cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
 cards.innerHTML=[['CSS energized',S.n.filter(d=>d.src).length+' / 25'],['MSB energized',S.n.filter(d=>d.msb).length+' / 25'],['SUDB A',S.A?'ON':'Target '+(fmt(S.ta)||'-')],['SUDB B',S.B?'ON':'OFF']].map(([n,v])=>`<div>${n}<b>${v}</b></div>`).join('')}
 onhashchange=page;
 table();draw();page();
