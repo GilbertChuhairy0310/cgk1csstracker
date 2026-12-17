@@ -70,6 +70,112 @@ body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adju
 header,nav,#bar,#gate,#toast,#gbar,dialog,#legclr,button{display:none!important}
 #app{display:block;min-height:0}main{padding:0}svg{min-width:0!important;width:100%}#wrap,#scroll{overflow:visible}.flow{animation:none}}
 </style>
+<style id="csa-css">
+#pc h1{margin-bottom:2px}
+#pc .csub{margin:0 0 12px;color:var(--mute);font-size:13px;max-width:900px}
+#pc .cw{position:relative;height:calc(100vh - var(--hh,52px) - 130px);min-height:560px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,#fafbfd 0%,#dde3ee 100%);outline:none;--g:color-mix(in srgb,var(--card) 74%,transparent);--gl:color-mix(in srgb,var(--ink) 11%,transparent);box-shadow:var(--shadow);user-select:none;-webkit-user-select:none}
+.night #pc .cw{background:radial-gradient(1100px 620px at 50% -10%,#1a2744 0%,#0a1224 55%,#050913 100%)}
+#pc canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#pc canvas:active{cursor:grabbing}
+#pc .gl{background:var(--g);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid var(--gl);border-radius:16px;box-shadow:0 8px 30px rgba(8,16,32,.14)}
+#pc button{margin:0;box-shadow:none;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:500;line-height:1.2;background:transparent;border:1px solid transparent;color:var(--ink);white-space:nowrap}
+#pc button:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 8%,transparent);border-color:transparent}
+#pc button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#pc button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+#pc .seg{display:inline-flex;gap:1px;padding:2px;border-radius:99px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+#pc .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(8,16,32,.18);border-color:transparent}
+.night #pc .seg button.on{background:#2a3a5e;color:#fff}
+#pc .pnl{position:absolute;top:12px;bottom:76px;overflow:auto;padding:14px;z-index:5;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s;font-size:12px}
+#pc .pl{left:12px;width:262px}
+#pc .pr{right:12px;width:310px}
+#pc .pl.shut{transform:translateX(-120%);opacity:0;pointer-events:none}
+#pc .pr.shut{transform:translateX(120%);opacity:0;pointer-events:none}
+#pc .pnl h4{margin:16px 0 6px;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;align-items:center}
+#pc .pnl h4:first-child{margin-top:0}
+#pc .pnl h4 span button{padding:1px 7px;font-size:10.5px;color:var(--acc)}
+#pc .row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border-radius:10px!important;padding:5px 8px!important}
+#pc .row .sw{width:10px;height:10px;border-radius:3px;flex:none;border:1px solid rgba(0,0,0,.18)}
+#pc .row .nm{flex:1;overflow:hidden;text-overflow:ellipsis}
+#pc .row .ct{color:var(--mute);font-variant-numeric:tabular-nums}
+#pc .row.off{opacity:.38}
+#pc .row.off .nm{text-decoration:line-through}
+#pc .mrow{display:flex;justify-content:space-between;align-items:center;margin:5px 0;gap:6px}
+#pc .mrow>b{font-weight:600}
+#pc .qs{position:relative;margin-bottom:10px}
+#pc .q{min-height:18px;padding:8px 12px 8px 30px;border-radius:99px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);outline:none;font-size:13px;white-space:nowrap;overflow:hidden;cursor:text;-webkit-user-select:text;user-select:text}
+#pc .q:empty::before{content:attr(data-ph);color:var(--mute)}
+#pc .q:focus{box-shadow:0 0 0 2px var(--acc)}
+#pc .qs::before{content:'⌕';position:absolute;left:11px;top:5px;font-size:16px;color:var(--mute)}
+#pc .res{position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:9;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+#pc .res button{display:block;width:100%;text-align:left;border-radius:0;padding:7px 11px;white-space:normal}
+#pc .res small{display:block;color:var(--mute);font-size:11px}
+#pc .tb{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:7px 10px;max-width:calc(100% - 24px);overflow-x:auto;z-index:6;scrollbar-width:none}
+#pc .tb::-webkit-scrollbar{display:none}
+#pc .tb .vsep{width:1px;align-self:stretch;background:var(--gl);margin:0 2px;flex:none}
+#pc .sl{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--mute);flex:none}
+#pc .sl .tr{position:relative;width:96px;height:22px;touch-action:none;cursor:pointer;flex:none}
+#pc .sl .tr::before{content:'';position:absolute;left:0;right:0;top:9px;height:4px;border-radius:2px;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+#pc .sl .th{position:absolute;top:3px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;border:1px solid rgba(0,0,0,.2);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+#pc .sl output{min-width:70px;color:var(--ink);font-variant-numeric:tabular-nums}
+#pc .tp{position:absolute;top:12px;left:288px;right:336px;display:flex;gap:8px;z-index:4;pointer-events:none;flex-wrap:wrap;justify-content:center}
+#pc .pill{padding:7px 13px;font-size:12px;border-radius:99px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#pc .pill b{font-weight:650}
+#pc .pill i{display:inline-block;height:5px;width:46px;border-radius:3px;background:color-mix(in srgb,var(--ink) 15%,transparent);vertical-align:middle;margin:0 6px;overflow:hidden}
+#pc .pill i u{display:block;height:100%;background:var(--ok);text-decoration:none}
+#pc .lg{position:absolute;left:12px;bottom:76px;z-index:4;padding:9px 12px;font-size:11.5px;display:flex;flex-direction:column;gap:3px;pointer-events:none}
+#pc .lg .li{display:flex;align-items:center;gap:7px}
+#pc .lg .sw{width:10px;height:10px;border-radius:3px}
+#pc .hint{position:absolute;right:16px;bottom:78px;z-index:3;font-size:11px;color:var(--mute);text-align:right;pointer-events:none;max-width:260px;line-height:1.5}
+#pc .tip{position:absolute;z-index:8;pointer-events:none;padding:5px 9px;font-size:11.5px;border-radius:9px;background:var(--ink);color:var(--bg);max-width:260px;display:none;white-space:nowrap}
+#pc .ld{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:inherit;text-align:center;padding:24px}
+#pc .ld .pb{width:min(280px,70%);height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 14%,transparent);overflow:hidden}
+#pc .ld .pb u{display:block;height:100%;width:0;background:var(--acc);transition:width .2s;text-decoration:none}
+#pc .ld b{font-size:17px;letter-spacing:-.01em}
+#pc .ld span{color:var(--mute);font-size:12.5px;max-width:420px}
+#pc .tabs{display:flex;margin-bottom:12px}
+#pc .tabs .seg{width:100%}
+#pc .tabs .seg button{flex:1}
+#pc .dh{margin-bottom:10px}
+#pc .dh small{display:inline-block;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc);font-weight:600;margin-bottom:5px}
+#pc .dh b{display:block;font-size:16px;letter-spacing:-.01em;line-height:1.25;word-break:break-word}
+#pc dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+#pc dt{color:var(--mute)}#pc dd{margin:0;text-align:right;word-break:break-word}
+#pc .stp{display:flex;flex-direction:column;gap:3px;margin:6px 0}
+#pc .stp button{display:flex;align-items:center;gap:8px;text-align:left;border-radius:10px;padding:7px 10px;border:1px solid var(--gl)}
+#pc .stp button .sw{width:10px;height:10px;border-radius:50%;flex:none}
+#pc .stp button.cur{background:color-mix(in srgb,var(--c) 18%,transparent);border-color:var(--c);font-weight:650}
+#pc .stp button.lock{opacity:.55}
+#pc .nav2{display:flex;gap:6px;margin-top:6px}
+#pc .nav2 button{flex:1;border:1px solid var(--gl);border-radius:10px;padding:8px}
+#pc .bar{height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 14%,transparent);overflow:hidden;margin-top:3px;display:flex}
+#pc .bar u{display:block;height:100%;text-decoration:none}
+#pc .pg{display:block;width:100%;text-align:left;border-radius:10px!important;padding:6px 8px!important}
+#pc .pg>div{display:flex;justify-content:space-between;gap:8px}
+#pc .pg .ct{color:var(--mute);font-variant-numeric:tabular-nums}
+#pc .note{color:var(--mute);font-size:11.5px;line-height:1.5;margin:8px 0}
+#pc .dp{position:absolute;left:292px;bottom:84px;z-index:7;display:none;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,42px);gap:4px;touch-action:none}
+#pc .dp.on{display:grid}
+#pc .dp button{width:42px;height:42px;padding:0;border-radius:12px;background:var(--g);border:1px solid var(--gl);font-size:16px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#pc .nudge{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px}
+#pc .nudge button{border:1px solid var(--gl);border-radius:9px}
+@media(max-width:900px){
+ #pc .dp{left:14px}
+ #pc .pnl{top:12px;bottom:76px;width:min(86vw,320px)}
+ #pc .tp,#pc .hint{display:none}
+ #pc .lg{bottom:76px;left:auto;right:12px}
+}
+@media print{#pc .pnl,#pc .tb,#pc .dp{display:none!important}}
+
+#pd h3{margin:18px 0 8px}
+#pd .note{color:var(--mute);margin:0 0 6px}
+#pd table.cst td,#pd table.cst th{padding:6px 10px;white-space:nowrap}
+#pd table.cst input[type=date]{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+#pd .bar{display:inline-block;vertical-align:middle;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 14%,transparent);overflow:hidden;margin-right:6px}
+#pd .bar u{display:block;height:100%;text-decoration:none}
+#pd .spill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);border:1px solid var(--c)}
+#pd button{margin:0;padding:3px 10px;font-size:12px}
+nav .gi .gi{background:rgba(0,0,0,.2)}nav .gi .gh{padding:9px 16px 9px 30px;font-size:13px}nav .gi .gi a{padding-left:54px}
+</style>
 <!-- ===== LOGIN + ROLES (Supabase) ===== -->
 <style id="auth-css">
 body:not(.in)>header,body:not(.in)>#app{display:none}
@@ -98,13 +204,14 @@ button[data-a="copy"]{display:none}
 <div id="toast" role="status"></div>
 <dialog id="udlg" style="width:min(780px,96vw)"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
 (function(){
 'use strict';
 // Public values: safe to keep in the page. Data is protected by the row-level security rules in supabase-setup.sql.
 const SUPABASE_URL='https://hysufmertphhmpogdvep.supabase.co';
 const SUPABASE_KEY='sb_publishable_jBAar5nE-kjT9I1AcerdFA_n82y31_6';
-const KEYS=['energ-v3','ugcwt-v2','ugel-v1'];            // the three data sets the dashboards save
+const KEYS=['energ-v3','ugcwt-v2','ugel-v1','csa-v1'];     // the data sets the dashboards save
 const PREF={'energ-v3':['night'],'ugcwt-v2':['sel']};     // view settings kept per browser, not shared
 const DEV_ROLE=null; // PREVIEW SWITCH: keep null for the real website. For a login-free preview use 'admin', 'editor' or 'viewer'.
 
@@ -320,9 +427,9 @@ button#goB:not(:disabled){background:var(--B);border-color:var(--B);color:#111}
 </style>
 
 <header><b>CGK1 Project Tracker</b><button type="button" class="hb pr" onclick="window.print()">Print / PDF</button><span id="who" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"></span></header><div id="app"><nav><p>Welcome, <b id="wname"></b></p><a href="#home"><span class="ic">⌂</span>Home</a>
-<div class="grp"><button type="button" class="gh"><span><span class="ic">▦</span>Construction Tracker</span><span class="chev">›</span></button><div class="gi"><a class="soon" href="#csa">CSA</a><a class="soon" href="#mep">MEP</a><a href="#ugcwt">UGCWT piping</a></div></div>
+<div class="grp"><button type="button" class="gh"><span><span class="ic">▦</span>Construction Tracker</span><span class="chev">›</span></button><div class="gi"><div class="grp"><button type="button" class="gh"><span>CSA</span><span class="chev">›</span></button><div class="gi"><a href="#csa">3D overview</a><a href="#csa-steel">Steel Gantry</a><a href="#csa-conc">Concrete Structure</a></div></div><a class="soon" href="#mep">MEP</a><a href="#ugcwt">UGCWT piping</a></div></div>
 <div class="grp"><button type="button" class="gh"><span><span class="ic">⚡</span>Energization</span><span class="chev">›</span></button><div class="gi"><a href="#energization">CSS (MV)</a><a class="soon" href="#downstream">LV · PTU · LV skid · Mech.</a><a href="#ugel">UGCWT electrical</a></div></div>
-<div class="grp"><button type="button" class="gh"><span><span class="ic">▤</span>Schedule</span><span class="chev">›</span></button><div class="gi"><a class="soon" href="#master">Master schedule</a><a class="soon" href="#scurve">S-Curve</a><a class="soon" href="#lookahead">3-week look-ahead</a><a href="#schedule">CSS schedule</a><a href="#sched-elec">UGCWT electrical schedule</a></div></div>
+<div class="grp"><button type="button" class="gh"><span><span class="ic">▤</span>Schedule</span><span class="chev">›</span></button><div class="gi"><a class="soon" href="#master">Master schedule</a><a class="soon" href="#scurve">S-Curve</a><a class="soon" href="#lookahead">3-week look-ahead</a><a href="#schedule">CSS schedule</a><a href="#sched-elec">UGCWT electrical schedule</a><a href="#sched-csa">CSA schedule (3D linked)</a></div></div>
 <div class="grp"><button type="button" class="gh"><span><span class="ic">✔</span>Commissioning</span><span class="chev">›</span></button><div class="gi"><a class="soon" href="#cxl1">CxL1</a><a class="soon" href="#cxl2">CxL2</a><a class="soon" href="#cxl3">CxL3</a><a class="soon" href="#cxl4">CxL4</a><a class="soon" href="#cxl5">CxL5</a></div></div>
 <div class="grp"><button type="button" class="gh"><span><span class="ic">⚑</span>Issues &amp; Documents</span><span class="chev">›</span></button><div class="gi"><a class="soon" href="#blockers">Blockers &amp; actions</a><a class="soon" href="#rfa">RFA / shop drawings</a><a class="soon" href="#materials">Material delivery</a></div></div></nav><main><section id="ph"><h1>Home</h1><div class="cards" id="cards"></div></section><section id="pe" hidden><h1>CGK1 CSS energization</h1>
 <div id="bar"></div>
@@ -333,6 +440,34 @@ button#goB:not(:disabled){background:var(--B);border-color:var(--B);color:#111}
 <h3>Sleeve index (HVAC tank, from layout drawing 5407-701)</h3><div style="overflow-x:auto"><table id="slt"></table></div><p>Pipe groups are detected from the drawing's actual colors, not its legend, so check them against the drawing.</p></section>
 <section id="pg" hidden><h1>UGCWT Electrical</h1><div id="gbar"></div><p>Power routing of the CUGWT pump room. A panel can be energized only when its upstream is live and its incoming cable has all 7 checks done. Loads fed by two boards switch over by ATS. Planning view only, not for switching.</p><div style="overflow-x:auto"><svg id="gs" viewBox="0 0 1200 960" style="min-width:1000px"></svg></div></section>
 <section id="px" hidden><h1>UGCWT electrical schedule</h1><p>Tick the work done on each cable and set target dates. Dates before today that are not complete show in red.</p><div style="overflow-x:auto"><table id="gt"></table></div></section>
+<section id="pc" hidden><h1 id="cs-h">CSA · 3D model</h1><p class="csub" id="cs-sub"></p>
+<div class="cw" id="cs-w" tabindex="0">
+<canvas id="cs-c" aria-label="3D model of the concrete structure and steel gantry"></canvas>
+<div class="tp" id="cs-tp"></div>
+<aside class="pnl pl gl" id="cs-l"><div class="qs"><div class="q" id="cs-q" contenteditable="true" spellcheck="false" role="searchbox" aria-label="Search elements" data-ph="Search mark, profile, grid…"></div><div class="res" id="cs-res" hidden></div></div><div id="cs-f"></div></aside>
+<aside class="pnl pr gl" id="cs-r"><div class="tabs"><div class="seg"><button type="button" data-act="tab" data-v="0" class="on">Selection</button><button type="button" data-act="tab" data-v="1">Progress</button></div></div><div id="cs-rb"></div></aside>
+<div class="lg gl" id="cs-lg"></div>
+<div class="hint" id="cs-hint">Drag rotate · Right-drag or Shift-drag pan · Scroll zoom<br>Click select · Shift-click add · Double-click focus</div>
+<div class="dp" id="cs-dp"><span></span><button type="button" data-hold="f">▲</button><span></span><button type="button" data-hold="l">◀</button><button type="button" data-hold="u">⤒</button><button type="button" data-hold="r">▶</button><button type="button" data-hold="d">⤓</button><button type="button" data-hold="b">▼</button><span></span></div>
+<div class="tb gl" id="cs-tb">
+<button type="button" data-act="pl" title="Show or hide the filter panel">☰ Filters</button>
+<span class="vsep"></span>
+<div class="seg"><button type="button" data-act="view" data-v="iso">Iso</button><button type="button" data-act="view" data-v="top">Top</button><button type="button" data-act="view" data-v="front">Front</button><button type="button" data-act="view" data-v="side">Side</button><button type="button" data-act="view" data-v="fit">Fit</button></div>
+<div class="seg"><button type="button" data-act="cam" data-v="orbit" class="on">Orbit</button><button type="button" data-act="cam" data-v="walk">Eye view</button></div>
+<span class="vsep"></span>
+<div class="seg"><button type="button" data-act="col" data-v="type" class="on">Type</button><button type="button" data-act="col" data-v="status">Status</button><button type="button" data-act="col" data-v="level">Level</button><button type="button" data-act="col" data-v="sched">Schedule</button></div>
+<button type="button" data-act="fast" title="Bolts, nuts and washers (simplified)">Bolts</button>
+<button type="button" data-act="iso" title="Fade everything except the selection">Isolate</button>
+<div class="sl"><span>Cut</span><div class="tr" id="cs-sl" role="slider" aria-label="Horizontal section cut"><div class="th" id="cs-th"></div></div><output id="cs-so">off</output></div>
+<span class="vsep"></span>
+<button type="button" data-act="csv" title="Download status as CSV">⤓ CSV</button>
+<button type="button" data-act="pr" title="Show or hide the details panel">ⓘ Details</button>
+</div>
+<div class="tip" id="cs-tip"></div>
+<div class="ld" id="cs-ld"><b>Loading 3D model…</b><div class="pb"><u id="cs-pb"></u></div><span id="cs-lm">Concrete structure and steel gantry, about 6 MB.</span></div>
+</div></section>
+
+<section id="pd" hidden><h1>CSA schedule</h1><p class="csub">Target dates for each concrete level and steel grid bay. Progress is read live from the 3D model, so updating a status there updates this page.</p><div id="cs-sch"></div></section>
 <section id="pw" hidden class="draft"><h1 id="pwt"></h1><p><span class="tag">Draft</span> This page is not built yet. It is planned to contain:</p><ul id="pwl"></ul></section></main></div><dialog id="edlg"></dialog><dialog id="dlg"></dialog>
 <script type="text/plain" data-app>
 // id|ring|busduct(0 none,1 pending,2 ready)|schneider|source|msb|date|load
@@ -456,11 +591,11 @@ bar.onclick=e=>{const a=e.target.dataset.a;if(!a)return;if(a=='copy'){S.stamp=Da
 s.onclick=e=>{const g=e.target.closest('.n');if(g)open(g.dataset.id)};
 s.onkeydown=e=>{if(e.key=='Enter')s.onclick(e)};
 const DR={"#csa": ["CSA progress", ["Civil, structure and architecture progress by building and area", "% complete per activity against plan, with photos", "Open blockers and their owners", "Link to the Master schedule milestones"]], "#mep": ["MEP progress", ["Progress by system: mechanical, electrical, plumbing, fire and ELV", "Installation % against plan per area", "Links to UGCWT piping and electrical pages", "Open inspections and rejected items"]], "#downstream": ["Downstream energization: LV, PTU, LV skid, Mech. equipment", ["One connected chain: CSS (MV) feeds LV panels, then PTU, LV skid and mechanical equipment", "An item can be energized only when its upstream is live and its prerequisites are done", "Reads the CSS page status automatically, so MV energization flows down to LV", "Same prerequisite and ready-for-energization remarks as the CSS page"]], "#master": ["Master schedule", ["Key milestones: RFS, energization, CxL levels, handover", "Baseline against forecast dates, with slippage in days", "Critical path items highlighted"]], "#scurve": ["S-Curve", ["Planned against actual progress, updated weekly", "Variance and trend", "Separate curves for CSA, MEP and commissioning"]], "#lookahead": ["3-week look-ahead", ["Activities by week, area and subcontractor", "Prerequisites and constraints for each activity", "Flags for items that are not ready"]], "#cxl1": ["CxL1: factory / equipment acceptance", ["Factory witness tests and delivery acceptance per equipment", "Test records and sign-off status", "Typical data centre definition, adjust to your project"]], "#cxl2": ["CxL2: installation and static checks", ["Installation checks per equipment before energization", "This status feeds the CxL2 prerequisite on the energization pages", "Sign-off date and checker"]], "#cxl3": ["CxL3: start-up and functional tests", ["Start-up and functional performance tests of individual equipment", "Only after energization", "Result, date and witness"]], "#cxl4": ["CxL4: system tests", ["System-level tests, for example power chain and cooling chain", "Failure and redundancy scenarios", "Open punch items"]], "#cxl5": ["CxL5: integrated systems test", ["Full integrated test of all systems together", "Load bank and failure scenarios", "Final acceptance and handover record"]], "#blockers": ["Blockers &amp; actions", ["Item, owner, due date, status and remarks", "Overdue items in red", "RFS critical path items first"]], "#rfa": ["RFA / shop drawings", ["RFA number, revision, submission date and consultant response (A, B, C, D)", "Open comments and who owns them", "Link to the equipment it covers"]], "#materials": ["Material delivery", ["Cable drums, panels and equipment: ETD against on-site", "Overdue deliveries flagged", "Link to the cable and equipment pages"]]};
-const RT={'':'ph','#home':'ph','#energization':'pe','#schedule':'ps','#ugcwt':'pu','#ugel':'pg','#sched-elec':'px'};
+const RT={'#csa':'pc','#csa-steel':'pc','#csa-conc':'pc','#sched-csa':'pd','':'ph','#home':'ph','#energization':'pe','#schedule':'ps','#ugcwt':'pu','#ugel':'pg','#sched-elec':'px'};
 function page(){if(dlg.open)dlg.close();const h=location.hash,id=RT[h]||(DR[h]?'pw':'ph');
-['ph','pe','ps','pu','pg','px','pw'].forEach(k=>document.getElementById(k).hidden=k!=id);
+['ph','pe','ps','pu','pg','px','pc','pd','pw'].forEach(k=>document.getElementById(k).hidden=k!=id);
 if(id=='pw'){pwt.innerHTML=DR[h][0];pwl.innerHTML=DR[h][1].map(x=>'<li>'+x+'</li>').join('')}
-document.querySelectorAll('nav a').forEach(a=>{const on=a.getAttribute('href')==(h||'#home');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on){const g=a.closest('.grp');if(g)g.classList.add('open')}});
+document.querySelectorAll('nav a').forEach(a=>{const on=a.getAttribute('href')==(h||'#home');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on){let g=a.closest('.grp');while(g){g.classList.add('open');g=g.parentElement.closest('.grp')}}});
 cards.innerHTML=[['CSS energized',S.n.filter(d=>d.src).length+' / 25'],['MSB energized',S.n.filter(d=>d.msb).length+' / 25'],['SUDB A',S.A?'ON':'Target '+(fmt(S.ta)||'-')],['SUDB B',S.B?'ON':'OFF']].map(([n,v])=>`<div>${n}<b>${v}</b></div>`).join('')}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('.gh');if(b)b.parentElement.classList.toggle('open')});
 onhashchange=page;
@@ -544,4 +679,418 @@ const tgl=s=>{T.src[s]=T.src[s]?0:1;gdraw()};
 gs.onclick=e=>{const g=e.target.closest('.n');if(!g)return;g.dataset.s?tgl(g.dataset.s):open(g.dataset.id)};
 gbar.onclick=e=>{const d=e.target.dataset;if(d.s)tgl(d.s);if(e.target.id=='gnt'){S.night=S.night?0:1;draw()}if(e.target.id=='grs'){T={src:{},e:{},chk:{},tgt:{}};gdraw()}};
 gdraw();})();
+</script>
+<script type="text/plain" data-app>
+(function(){
+'use strict';
+const DEMO=false;                       // preview build only: shows made-up progress so the colours can be reviewed
+const KEY='csa-v1',URL_BIN='csa_model.bin',RL=33.8;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sec=$('pc');if(!sec)return;
+const canEdit=()=>document.body.classList.contains('can-edit');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function toast(m){const t=$('toast');if(!t)return;t.innerHTML='<span>'+esc(m)+'</span>';t.style.display='flex';clearTimeout(toast.t);toast.t=setTimeout(()=>{t.style.display='none'},3200)}
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+
+/* ---------- workflows (editable: change names, colours and weights here) ---------- */
+const WF=[
+ {n:['Not started','Formwork','Rebar','Poured','Cured & accepted'],c:['#9aa3b2','#f5b942','#ef8a3d','#3b82f6','#22a06b'],w:[0,.2,.45,.85,1],u:'m³'},
+ {n:['Not started','Fabricated','Delivered','Erected','Bolted / welded','Grouted & accepted'],c:['#9aa3b2','#f5b942','#ef8a3d','#3b82f6','#8b5cf6','#22a06b'],w:[0,.15,.3,.7,.9,1],u:'t'}];
+const MN=['Concrete structure','Steel gantry'];
+const TYC={'Concrete · Slab':'#b7bfcc','Concrete · Beam':'#8fa0ba','Concrete · Column':'#6f84a6','Concrete · Wall':'#cbbfa9','Concrete · Stair':'#b8a07a','Concrete · Other':'#a9a9b2',
+ 'Steel · Beam':'#f08a24','Steel · Anchor bolt set':'#14a898','Steel · Grout pad':'#d6b83a','Steel · Plate':'#e0527f'};
+const MODES={all:{h:'CSA · 3D overview',s:'Concrete structure and steel gantry in one model. Click an element to see it and update its status. Use the left panel to choose what to show.',mdl:[1,1]},
+ steel:{h:'CSA · Steel Gantry',s:'Steel gantry on the roof beams, shown over a faint concrete context. Progress is counted per assembly and weighted by tonnage.',mdl:[2,1]},
+ conc:{h:'CSA · Concrete Structure',s:'Concrete structure by level and type. Progress is counted per element and weighted by volume.',mdl:[1,0]}};
+
+/* ---------- state ---------- */
+let S={st:{},dt:{},al:[0,0,0],tg:{}};
+try{const r=window.DB&&DB.get(KEY);if(r){const o=JSON.parse(r);S=Object.assign(S,o);if(!Array.isArray(S.al)||S.al.length!==3)S.al=[0,0,0];if(!S.tg||typeof S.tg!=='object')S.tg={}}}catch(e){}
+function save(){try{DB.set(KEY,JSON.stringify(S))}catch(e){}}
+const V={mode:'all',mdl:[1,1],hT:new Set(),hL:new Set(),hB:new Set(),bk:[1,1,1],fast:false,col:'type',iso:false,clip:1,tab:0,step:.1};
+try{const p=JSON.parse(lsGet('cgk1:csa:view')||'{}');if(p.col)V.col=p.col;if(p.fast)V.fast=!!p.fast}catch(e){}
+const saveView=()=>lsSet('cgk1:csa:view',JSON.stringify({col:V.col,fast:V.fast}));
+let H=null,N=0,M,TI,LI,BI,Q,GID,NM,MK,PCD,STs,BB,SL;
+const sel=new Set();let hover=-1,loaded=false,loading=false,mode='orbit';
+let THREEok=typeof THREE!=='undefined';
+let renderer,scene,cam,meshes=[],mats,U,tab,rt,pickMat,W=0,Hh=0,dirty=true,raf=0,anim=null;
+const O={tx:60,ty:5,tz:-40,az:.8,el:.55,d:180},Wk={x:0,y:0,z:0,yaw:0,pitch:0},held={};
+let arm=null,pending=null;
+let typeCol=[],lvCol=[],lvOrder=[],bayList=[],lvGlob=[0,0];
+
+/* ---------- loading ---------- */
+async function gunzip(u8){
+ if(window.DecompressionStream){return await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}
+ await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako_inflate.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+ const o=window.pako.inflate(u8);return o.buffer.slice(o.byteOffset,o.byteOffset+o.byteLength)}
+async function fetchBin(){
+ const r=await fetch(URL_BIN);if(!r.ok)throw new Error('csa_model.bin not found (HTTP '+r.status+'). Upload it next to index.html.');
+ if(/\.txt$/.test(URL_BIN)){const t=(await r.text()).trim(),bin=atob(t),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);$('cs-lm').textContent='Unpacking…';return (u8[0]===0x1f&&u8[1]===0x8b)?await gunzip(u8):u8.buffer}
+ const tot=+r.headers.get('content-length')||6.2e6;const rd=r.body.getReader();const parts=[];let got=0;
+ for(;;){const x=await rd.read();if(x.done)break;parts.push(x.value);got+=x.value.length;$('cs-pb').style.width=Math.min(90,got/tot*90)+'%'}
+ const u8=new Uint8Array(got);let o=0;parts.forEach(p=>{u8.set(p,o);o+=p.length});
+ $('cs-lm').textContent='Unpacking…';
+ return (u8[0]===0x1f&&u8[1]===0x8b)?await gunzip(u8):u8.buffer}
+function parse(buf){
+ const dv=new DataView(buf),hl=dv.getUint32(0,true);
+ H=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,hl)));let off=4+hl;const md=[];
+ H.models.forEach(m=>{const pos=new Uint16Array(buf.slice(off,off+m.nv*6));off+=m.nv*6;const eid=new Uint16Array(buf.slice(off,off+m.nv*2));off+=m.nv*2;const idx=new Uint32Array(buf.slice(off,off+m.nt*12));off+=m.nt*12;md.push({m,pos,eid,idx})});
+ return md}
+function boot(md){
+ const c=H.units;SL=H.S;N=c.m.length;M=Uint8Array.from(c.m);TI=Uint16Array.from(c.t);LI=Uint16Array.from(c.lv);BI=Uint16Array.from(c.bay);Q=Float32Array.from(c.q);
+ GID=c.gid.map(i=>SL[i]);NM=c.nm.map(i=>SL[i]);MK=c.mk.map(i=>SL[i]);PCD=c.pc.map(i=>SL[i]);
+ STs=new Uint8Array(N);for(let u=0;u<N;u++){const s=S.st[GID[u]];if(s&&s<WF[M[u]].n.length)STs[u]=s}
+ // bounding boxes
+ BB=new Float32Array(N*6);for(let u=0;u<N;u++){BB[u*6]=BB[u*6+1]=BB[u*6+2]=1e9;BB[u*6+3]=BB[u*6+4]=BB[u*6+5]=-1e9}
+ md.forEach(d=>{const b=d.m.bmin,s=d.m.step,p=d.pos,e=d.eid;for(let v=0,n=e.length;v<n;v++){const u=e[v]&32767,x=b[0]+p[3*v]*s,y=b[1]+p[3*v+1]*s,z=b[2]+p[3*v+2]*s,o=u*6;
+  if(x<BB[o])BB[o]=x;if(y<BB[o+1])BB[o+1]=y;if(z<BB[o+2])BB[o+2]=z;if(x>BB[o+3])BB[o+3]=x;if(y>BB[o+4])BB[o+4]=y;if(z>BB[o+5])BB[o+5]=z}});
+ // colours
+ typeCol=H.TY.map(n=>TYC[n]||'#a0a8b8');
+ const hue=i=>{const h=(i*47%360)/360,a=.5,l=.58,f=n=>{const k=(n+h*12)%12,t=a*Math.min(l,1-l);const v=l-t*Math.max(-1,Math.min(k-3,9-k,1));return Math.round(v*255)};return '#'+[f(0),f(8),f(4)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+ lvCol=H.LV.map((_,i)=>hue(i));
+ // level order by mean height
+ const ls=H.LV.map(()=>[0,0]);for(let u=0;u<N;u++){if(M[u]!==0)continue;ls[LI[u]][0]+=(BB[u*6+1]+BB[u*6+4])/2;ls[LI[u]][1]++}
+ lvOrder=ls.map((x,i)=>[i,x[1]?x[0]/x[1]:-1e9,x[1]]).filter(x=>x[2]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ const bs=new Set();for(let u=0;u<N;u++)if(M[u]===1&&BI[u])bs.add(BI[u]);
+ const bn=s=>{const m=/(\d+)('?)/.exec(SL[s].replace('Bay ',''));return m?+m[1]+(m[2]?.5:0)+(/-/.test(SL[s])?.01:0):99};
+ bayList=[...bs].sort((a,b)=>bn(a)-bn(b)||SL[a].localeCompare(SL[b]));
+ if(DEMO&&!Object.keys(S.st).length)seedDemo();
+ // totals
+ lvGlob=[0,0];
+}
+function seedDemo(){
+ const hs=u=>{let x=u*2654435761>>>0;x^=x>>>15;x=Math.imul(x,2246822519)>>>0;return (x%1000)/1000};
+ const rank={};lvOrder.slice().reverse().forEach((l,i)=>rank[l]=i/Math.max(1,lvOrder.length-1));
+ for(let u=0;u<N;u++){const m=M[u],n=WF[m].n.length-1;let p;
+  if(m===0){p=1.05-rank[LI[u]]*1.1}else{const mm=/(\d+)/.exec(SL[BI[u]]);p=mm?1.2-(+mm[1])/8.2:.3}
+  const r=hs(u);let s=0;const x=p+(r-.5)*.5;if(x>0)s=Math.min(n,Math.max(0,Math.round(x*n*(.6+.7*r))));STs[u]=s;if(s){S.st[GID[u]]=s}}
+}
+/* ---------- three.js scene ---------- */
+const VS='attribute float eid;varying float vId;varying vec3 vW;void main(){vId=eid;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}';
+const COMMON='precision highp float;uniform sampler2D uTab;uniform float uTabW;uniform float uTabH;uniform float uClip;uniform float uFast;uniform float uHover;varying float vId;varying vec3 vW;';
+const HEAD='if(vW.y>uClip)discard;float p=floor(vId+.5);float k=step(32768.,p);float id=p-k*32768.;if(k>.5&&uFast<.5)discard;vec4 t=texture2D(uTab,vec2((mod(id,uTabW)+.5)/uTabW,(floor(id/uTabW)+.5)/uTabH));float a=t.a*255.;if(a<1.)discard;';
+const FS=COMMON+'void main(){'+HEAD+'bool ghost=a<100.;'+
+ 'vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));vec3 v=normalize(cameraPosition-vW);if(dot(n,v)<0.)n=-n;'+
+ 'float d=.34+max(dot(n,normalize(vec3(.45,.85,.35))),0.)*.62+max(dot(n,normalize(vec3(-.6,.3,-.5))),0.)*.18;vec3 c=t.rgb*d;'+
+ 'if(ghost)c=mix(c,vec3(.80,.83,.89),.72);if(a>250.)c=mix(c,vec3(1.,.8,.05),.55)+.06;if(abs(id-uHover)<.5)c=mix(c,vec3(1.),.4);gl_FragColor=vec4(c,1.);}';
+const FP=COMMON+'void main(){'+HEAD+'if(a<100.)discard;float q=id+1.;gl_FragColor=vec4(mod(q,256.)/255.,floor(q/256.)/255.,0.,1.);}';
+function initGL(md){
+ const cv=$('cs-c');
+ renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
+ renderer.setClearColor(0,0);scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(45,1,.3,3000);
+ const rows=Math.ceil(N/256),data=new Uint8Array(256*rows*4);
+ tab=new THREE.DataTexture(data,256,rows,THREE.RGBAFormat,THREE.UnsignedByteType);tab.minFilter=tab.magFilter=THREE.NearestFilter;tab.needsUpdate=true;
+ U={uTab:{value:tab},uTabW:{value:256},uTabH:{value:rows},uClip:{value:1e9},uFast:{value:0},uHover:{value:-1}};
+ const mk=(f,po)=>new THREE.ShaderMaterial({uniforms:U,vertexShader:VS,fragmentShader:f,side:THREE.DoubleSide,polygonOffset:!!po,polygonOffsetFactor:po?-1:0,polygonOffsetUnits:po?-1:0});
+ mats=[mk(FS,0),mk(FS,1)];pickMat=mk(FP,0);
+ md.forEach((d,i)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(d.pos,3));g.setAttribute('eid',new THREE.BufferAttribute(d.eid,1));g.setIndex(new THREE.BufferAttribute(d.idx,1));
+  const m=new THREE.Mesh(g,mats[i]);m.scale.setScalar(d.m.step);m.position.set(d.m.bmin[0],d.m.bmin[1],d.m.bmin[2]);m.frustumCulled=false;scene.add(m);meshes.push(m)});
+ rt=new THREE.WebGLRenderTarget(1,1);
+ nudge();
+}
+function nudge(){if(meshes[1]){const b=H.models[1].bmin;meshes[1].position.set(b[0]+S.al[0],b[1]+S.al[1],b[2]+S.al[2]);for(let u=0;u<N;u++){if(M[u]!==1)continue}}req()}
+/* ---------- visibility and colour table ---------- */
+const bucket=u=>{const s=STs[u];return s===0?0:s===WF[M[u]].n.length-1?2:1};
+function rgb(h){return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
+let rcache={};const RG=h=>rcache[h]||(rcache[h]=rgb(h));
+function vis(u){
+ const m=M[u],ms=V.mdl[m];if(!ms)return 0;
+ if(V.hT.has(TI[u])||V.hL.has(LI[u])||(m===1&&V.hB.has(BI[u]))||!V.bk[bucket(u)])return 0;
+ if(ms===2)return 64;
+ if(V.iso&&sel.size&&!sel.has(u))return 64;
+ return sel.has(u)?255:200}
+function tgFin(u){return (M[u]?S.tg['B:'+SL[BI[u]]+'|f']:S.tg['L:'+H.LV[LI[u]]+'|f'])||''}
+const SCH={done:'#22a06b',late:'#e5484d',soon:'#f5a524',ok:'#3b82f6',none:'#9aa3b2'};
+function schState(prog,fin){if(prog>=100)return 'done';if(!fin)return 'none';const d=Math.round((new Date(fin+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5);return d<0?'late':d<=7?'soon':'ok'}
+function colOf(u){if(V.col==='sched'){const f=tgFin(u);return SCH[bucket(u)===2?'done':schState(0,f)]}return V.col==='status'?WF[M[u]].c[STs[u]]:V.col==='level'?lvCol[LI[u]]:typeCol[TI[u]]}
+let VIS;
+function paint(){
+ const d=tab.image.data;VIS=VIS||new Uint8Array(N);
+ for(let u=0;u<N;u++){const a=vis(u);VIS[u]=a;const o=u*4;if(!a){d[o+3]=0;continue}const c=RG(colOf(u));d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];d[o+3]=a}
+ tab.needsUpdate=true;U.uFast.value=V.fast?1:0;req()}
+/* ---------- progress maths ---------- */
+const wt=u=>M[u]?Math.max(Q[u],1):Math.max(Q[u],.001);
+const qty=u=>M[u]?Q[u]/1000:Q[u];
+function agg(pred){const r=[0,1].map(()=>({n:0,w:0,d:0,q:0,c:[0,0,0,0,0,0]}));for(let u=0;u<N;u++){if(pred&&!pred(u))continue;const m=M[u],x=r[m],w=wt(u);x.n++;x.w+=w;x.d+=w*WF[m].w[STs[u]];x.q+=qty(u);x.c[STs[u]]++}return r}
+const fmt=(x,m)=>m?x.toLocaleString('en',{maximumFractionDigits:1})+' t':x.toLocaleString('en',{maximumFractionDigits:0})+' m³';
+const pc=x=>x.w?Math.round(x.d/x.w*100):0;
+/* ---------- panels ---------- */
+function typeRows(){const cnt={};for(let u=0;u<N;u++)cnt[TI[u]]=(cnt[TI[u]]||0)+1;return H.TY.map((n,i)=>({i,n,c:cnt[i]||0,m:n.startsWith('Steel')?1:0})).filter(r=>r.c&&V.mdl[r.m])}
+function rowH(k,i,label,col,cnt,off){return '<button type="button" class="row'+(off?' off':'')+'" data-act="ft" data-k="'+k+'" data-v="'+i+'"><i class="sw" style="background:'+col+'"></i><span class="nm">'+esc(label)+'</span><span class="ct">'+cnt+'</span></button>'}
+function filters(){
+ const lc={},bc={};for(let u=0;u<N;u++){if(M[u]===0)lc[LI[u]]=(lc[LI[u]]||0)+1;else if(BI[u])bc[BI[u]]=(bc[BI[u]]||0)+1}
+ let h='<h4>Models</h4>';
+ [0,1].forEach(m=>{h+='<div class="mrow"><b>'+MN[m]+'</b><div class="seg">'+['Off','Show','Ghost'].map((t,v)=>'<button type="button" data-act="mdl" data-m="'+m+'" data-v="'+v+'"'+(V.mdl[m]===v?' class="on"':'')+'>'+t+'</button>').join('')+'</div></div>'});
+ const tr=typeRows();
+ h+='<h4>Element types <span><button type="button" data-act="fall" data-k="T" data-v="1">All</button><button type="button" data-act="fall" data-k="T" data-v="0">None</button></span></h4>';
+ tr.forEach(r=>{h+=rowH('T',r.i,r.n.replace(/^(Concrete|Steel) · /,(m,a)=>a+' · '),typeCol[r.i],r.c,V.hT.has(r.i))});
+ h+='<h4>Progress <span></span></h4>';
+ ['Not started','In progress','Complete'].forEach((n,i)=>{h+=rowH('K',i,n,['#9aa3b2','#3b82f6','#22a06b'][i],'',!V.bk[i])});
+ if(V.mdl[0]){h+='<h4>Levels (concrete) <span><button type="button" data-act="fall" data-k="L" data-v="1">All</button><button type="button" data-act="fall" data-k="L" data-v="0">None</button></span></h4>';
+  lvOrder.forEach(i=>{h+=rowH('L',i,H.LV[i],lvCol[i],lc[i]||0,V.hL.has(i))})}
+ if(V.mdl[1]){h+='<h4>Grid bays (steel) <span><button type="button" data-act="fall" data-k="B" data-v="1">All</button><button type="button" data-act="fall" data-k="B" data-v="0">None</button></span></h4>';
+  bayList.forEach(i=>{h+=rowH('B',i,SL[i],'#f08a24',bc[i]||0,V.hB.has(i))})}
+ h+='<p class="note">Click to hide or show. Double-click to show only that item.</p>';
+ $('cs-f').innerHTML=h}
+function dd(a,b){return '<dt>'+a+'</dt><dd>'+b+'</dd>'}
+function stepper(list,single){
+ const m=M[list[0]],w=WF[m],can=canEdit();const cur=single?STs[list[0]]:-1;
+ let h='<div class="stp">';w.n.forEach((n,i)=>{h+='<button type="button" data-act="set" data-v="'+i+'" class="'+(cur===i?'cur':'')+(can?'':' lock')+'" style="--c:'+w.c[i]+'"><i class="sw" style="background:'+w.c[i]+'"></i><span>'+esc(n)+'</span></button>'});
+ h+='</div>';if(single)h+='<div class="nav2"><button type="button" data-act="step" data-v="-1">◀ Back</button><button type="button" data-act="step" data-v="1" class="pri">Advance ▶</button></div>';
+ if(!can)h+='<p class="note">View-only account: you can look but not change status.</p>';return h}
+function selPanel(){
+ const L=[...sel];let h='';
+ if(!L.length){
+  h='<div class="dh"><small>Nothing selected</small><b>Click an element</b></div><p class="note">Click any beam, column, slab or steel member to see its details and update its status. Shift-click adds more. Press Esc to clear.</p>';
+  const vl=visList();const bm=vl.length&&vl.every(u=>M[u]===M[vl[0]])?M[vl[0]]:-1;
+  h+='<h4>Visible now</h4><dl>'+dd('Elements',vl.length.toLocaleString())+(bm>=0?dd('Quantity',fmt(vl.reduce((s,u)=>s+qty(u),0),bm)):'')+'</dl>';
+  if(bm>=0&&vl.length){h+='<h4>Update all visible</h4><p class="note">Sets the status of all '+vl.length.toLocaleString()+' visible '+MN[bm].toLowerCase()+' elements. Filter first, for example one level and one type.</p><div class="stp">'+WF[bm].n.map((n,i)=>'<button type="button" data-act="bulk" data-v="'+i+'" class="'+(canEdit()?'':'lock')+'" style="--c:'+WF[bm].c[i]+'"><i class="sw" style="background:'+WF[bm].c[i]+'"></i><span>'+esc(n)+'</span></button>').join('')+'</div>'}
+  else if(vl.length)h+='<p class="note">To update many elements at once, show only Steel or only Concrete first.</p>';
+  h+=setupH();if(V.mdl[1]===1||V.mdl[1]===2)h+=alignH();return h}
+ if(L.length===1){const u=L[0],m=M[u];
+  h='<div class="dh"><small>'+esc(H.TY[TI[u]])+'</small><b>'+esc((MK[u]?MK[u]+' · ':'')+NM[u])+'</b></div><dl>'+
+  dd('Level',esc(H.LV[LI[u]]))+(BI[u]?dd('Grid bay',esc(SL[BI[u]])):'')+(PCD[u]?dd('Position',esc(PCD[u])):'')+
+  dd(m?'Weight':'Volume',m?(Q[u]?Q[u].toLocaleString('en',{maximumFractionDigits:1})+' kg':'—'):Q[u].toLocaleString('en',{maximumFractionDigits:2})+' m³')+
+  dd('Height (RL)',((BB[u*6+1]+BB[u*6+4])/2+RL+(m?S.al[1]:0)).toFixed(2)+' m')+(S.dt[GID[u]]?dd('Updated',esc(S.dt[GID[u]])):'')+'</dl><h4>Status</h4>'+stepper(L,true);return h}
+ const m0=M[L[0]],same=L.every(u=>M[u]===m0);
+ h='<div class="dh"><small>Multiple</small><b>'+L.length.toLocaleString()+' elements selected</b></div>';
+ if(same){h+='<dl>'+dd('Quantity',fmt(L.reduce((s,u)=>s+qty(u),0),m0))+'</dl><h4>Set all to</h4>'+stepper(L,false)}
+ else h+='<p class="note">Concrete and steel use different status steps. Select only one kind to update them together.</p>';
+ return h+'<div class="nav2"><button type="button" data-act="clr">Clear selection</button></div>'}
+function setupH(){
+ if(!canEdit())return '';
+ const b=(k,t)=>'<button type="button" data-act="setup" data-v="'+k+'" class="'+(arm===k?'pri':'')+'">'+(arm===k?'Tap again to confirm':t)+'</button>';
+ return '<h4>Quick setup</h4><p class="note">Project almost done? Mark everything complete in one step, then lower the unfinished items one by one or by level and bay.</p><div class="nav2" style="flex-direction:column">'+b('0:4','Mark all concrete complete')+b('1:5','Mark all steel complete')+b('0:0','Reset all concrete to not started')+b('1:0','Reset all steel to not started')+'</div>'}
+function alignH(){
+ const st=V.step,l=x=>(x>0?'+':'')+x.toFixed(2);
+ return '<h4>Steel alignment</h4><p class="note">The steel file and concrete file have different origins. The steel is placed so its anchor bolts sit on the roof beams. Offset now: X '+l(S.al[0])+' · up '+l(S.al[1])+' · Z '+l(S.al[2])+' m.</p>'+(canEdit()?
+ '<div class="seg" style="margin:4px 0">'+[[.01,'1 cm'],[.1,'10 cm'],[1,'1 m']].map(a=>'<button type="button" data-act="nstep" data-v="'+a[0]+'"'+(st===a[0]?' class="on"':'')+'>'+a[1]+'</button>').join('')+'</div><div class="nudge"><button type="button" data-act="nd" data-v="0,1">X +</button><button type="button" data-act="nd" data-v="1,1">Up +</button><button type="button" data-act="nd" data-v="2,1">Z +</button><button type="button" data-act="nd" data-v="0,-1">X −</button><button type="button" data-act="nd" data-v="1,-1">Up −</button><button type="button" data-act="nd" data-v="2,-1">Z −</button></div><div class="nav2"><button type="button" data-act="nreset">Reset to automatic</button></div>':'')}
+function progPanel(){
+ const A=agg();let h='';
+ [0,1].forEach(m=>{const x=A[m];h+='<h4>'+MN[m]+'</h4><div class="mrow"><b style="font-size:20px">'+pc(x)+'%</b><span style="color:var(--mute)">'+fmt(x.q,m)+' · '+x.n.toLocaleString()+' elements</span></div><div class="bar">'+WF[m].n.map((_,i)=>x.n?'<u title="'+esc(WF[m].n[i])+'" style="width:'+x.c[i]/x.n*100+'%;background:'+WF[m].c[i]+'"></u>':'').join('')+'</div><div class="note" style="margin:6px 0 0">'+WF[m].n.map((n,i)=>x.c[i]?'<span style="white-space:nowrap"><i class="sw" style="display:inline-block;width:8px;height:8px;border-radius:2px;background:'+WF[m].c[i]+'"></i> '+esc(n)+' '+x.c[i]+'</span>':'').filter(Boolean).join(' &nbsp; ')+'</div>'});
+ h+='<h4>By level (concrete)</h4>';
+ const byL={};for(let u=0;u<N;u++)if(M[u]===0){const o=byL[LI[u]]||(byL[LI[u]]={w:0,d:0,n:0});const w=wt(u);o.w+=w;o.d+=w*WF[0].w[STs[u]];o.n++}
+ lvOrder.forEach(i=>{const o=byL[i];if(o)h+=pg('L',i,H.LV[i],o)});
+ h+='<h4>By grid bay (steel)</h4>';
+ const byB={};for(let u=0;u<N;u++)if(M[u]===1&&BI[u]){const o=byB[BI[u]]||(byB[BI[u]]={w:0,d:0,n:0});const w=wt(u);o.w+=w;o.d+=w*WF[1].w[STs[u]];o.n++}
+ bayList.forEach(i=>{const o=byB[i];if(o)h+=pg('B',i,SL[i],o)});
+ return h+'<p class="note">Percent = progress weighted by volume (concrete) or weight (steel). Stage weights: concrete '+WF[0].w.map(x=>x*100+'%').join(' / ')+'; steel '+WF[1].w.map(x=>x*100+'%').join(' / ')+'. Click a row to show only that part.</p>'}
+function pg(k,i,l,o){const p=o.w?Math.round(o.d/o.w*100):0;return '<button type="button" class="pg" data-act="solo" data-k="'+k+'" data-v="'+i+'"><div><span>'+esc(l)+'</span><span class="ct">'+p+'% · '+o.n+'</span></div><div class="bar"><u style="width:'+p+'%;background:var(--ok)"></u></div></button>'}
+function visList(){const o=[];for(let u=0;u<N;u++)if(VIS[u]>=200)o.push(u);return o}
+function rbody(){$('cs-rb').innerHTML=V.tab?progPanel():selPanel();[...sec.querySelectorAll('[data-act=tab]')].forEach(b=>b.classList.toggle('on',+b.dataset.v===V.tab))}
+function pills(){
+ const A=agg(),h=[0,1].filter(m=>V.mdl[m]).map(m=>{const x=A[m];return '<div class="pill gl"><span>'+MN[m]+'</span><i><u style="width:'+pc(x)+'%"></u></i><b>'+pc(x)+'%</b> · '+fmt(x.q,m)+'</div>'});
+ if(DEMO)h.push('<div class="pill gl" style="color:#b45309"><b>Demo progress</b> · made-up numbers</div>');$('cs-tp').innerHTML=h.join('')}
+function legend(){
+ let r=[];
+ if(V.col==='type')r=typeRows().map(t=>[typeCol[t.i],t.n.replace(/^(Concrete|Steel) · /,(m,a)=>a+' · ')]);
+ else if(V.col==='status'){[0,1].filter(m=>V.mdl[m]).forEach(m=>WF[m].n.forEach((n,i)=>r.push([WF[m].c[i],(V.mdl[0]&&V.mdl[1]?MN[m].split(' ')[0]+' · ':'')+n])))}
+ else if(V.col==='sched')r=[[SCH.done,'Complete'],[SCH.late,'Late: target date passed'],[SCH.soon,'Due within 7 days'],[SCH.ok,'On track'],[SCH.none,'No target date']];
+ else r=lvOrder.slice(0,6).map(i=>[lvCol[i],H.LV[i]]).concat([['#9aa3b2','… colours repeat by level']]);
+ $('cs-lg').innerHTML=r.map(x=>'<div class="li"><i class="sw" style="background:'+x[0]+'"></i>'+esc(x[1])+'</div>').join('');$('cs-lg').style.display=r.length?'flex':'none'}
+function refresh(light){paint();if(!$('pd').hidden)sched();if(!light){filters();legend()}rbody();pills();syncBtns()}
+function syncBtns(){
+ const on=(a,v,t)=>[...sec.querySelectorAll('[data-act='+a+']')].forEach(b=>{if(b.dataset.v!==undefined&&v!==null)b.classList.toggle('on',b.dataset.v===String(v));else b.classList.toggle('on',t)});
+ on('col',V.col);on('cam',mode);on('fast',null,V.fast);on('iso',null,V.iso);$('cs-dp').classList.toggle('on',mode==='walk')}
+/* ---------- status editing ---------- */
+const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jakarta'});
+function setSt(list,s,noDate){
+ if(!canEdit()){toast('View-only account: you cannot change data.');return}
+ const d=today();let n=0;
+ list.forEach(u=>{if(s>=WF[M[u]].n.length)return;if(STs[u]!==s)n++;STs[u]=s;const g=GID[u];if(s){S.st[g]=s;if(!noDate)S.dt[g]=d;else delete S.dt[g]}else{delete S.st[g];delete S.dt[g]}});
+ save();refresh();if(n)toast(n.toLocaleString()+' element'+(n>1?'s':'')+' set to '+WF[M[list[0]]].n[s])}
+/* ---------- camera ---------- */
+function req(){dirty=true;if(!raf)raf=requestAnimationFrame(frame)}
+function applyCam(){
+ if(mode==='orbit'){const ce=Math.cos(O.el);cam.position.set(O.tx+O.d*ce*Math.sin(O.az),O.ty+O.d*Math.sin(O.el),O.tz+O.d*ce*Math.cos(O.az));cam.lookAt(O.tx,O.ty,O.tz);cam.near=Math.max(.15,Math.min(3,O.d*.01));cam.fov=45}
+ else{cam.position.set(Wk.x,Wk.y,Wk.z);cam.rotation.order='YXZ';cam.rotation.set(Wk.pitch,Wk.yaw,0);cam.near=.1;cam.fov=70}
+ cam.far=4000;cam.updateProjectionMatrix()}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function flyTo(to,ms){if(mode!=='orbit'){setCam('orbit',true)}
+ const from=Object.assign({},O);let da=to.az-from.az;da=Math.atan2(Math.sin(da),Math.cos(da));
+ anim={t0:performance.now(),ms:reduce?1:(ms||750),from,to:Object.assign({},O,to),da};req()}
+function bboxOf(list){const b=[1e9,1e9,1e9,-1e9,-1e9,-1e9];let n=0;list.forEach(u=>{const o=u*6,s=M[u]===1?S.al:[0,0,0];n++;
+ for(let k=0;k<3;k++){b[k]=Math.min(b[k],BB[o+k]+s[k]);b[k+3]=Math.max(b[k+3],BB[o+k+3]+s[k])}});return n?b:null}
+function frame_(b,az,el){if(!b)return;const cx=(b[0]+b[3])/2,cy=(b[1]+b[4])/2,cz=(b[2]+b[5])/2,r=Math.max(2,Math.hypot(b[3]-b[0],b[4]-b[1],b[5]-b[2])/2);
+ const vf=cam.fov*Math.PI/360,hf=Math.atan(Math.tan(vf)*Math.max(.5,W/Math.max(1,Hh)));const d=r/Math.sin(Math.min(vf,hf))*1.08;
+ flyTo({tx:cx,ty:cy,tz:cz,d,az:az===undefined?O.az:az,el:el===undefined?O.el:el})}
+function shownList(){const a=[];for(let u=0;u<N;u++)if(VIS[u]>=200)a.push(u);if(a.length)return a;for(let u=0;u<N;u++)if(VIS[u])a.push(u);return a}
+function view(v){
+ const l=shownList();const b=bboxOf(l);
+ if(v==='iso')frame_(b,.78,.55);else if(v==='top')frame_(b,0,1.5);else if(v==='front')frame_(b,0,.06);else if(v==='side')frame_(b,Math.PI/2,.06);else frame_(b)}
+function focusSel(){const l=[...sel];if(!l.length)return;const b=bboxOf(l);if(b){frame_(b);if(anim)anim.to.d=Math.max(anim.to.d*1.9,9)}}
+function setCam(m,quiet){
+ if(m===mode)return;
+ if(m==='walk'){const f=new THREE.Vector3();cam.getWorldDirection(f);Wk.yaw=Math.atan2(-f.x,-f.z);Wk.pitch=-.05;
+  Wk.x=O.tx;Wk.y=O.ty+1.7;Wk.z=O.tz;mode='walk';anim=null;if(!quiet)toast('Eye view: drag to look, W A S D to move, Q / E down and up. Shift = faster.')}
+ else{const f=new THREE.Vector3();cam.getWorldDirection(f);O.tx=Wk.x+f.x*25;O.ty=Wk.y+f.y*25;O.tz=Wk.z+f.z*25;O.d=25;O.el=Math.asin(-f.y)||.1;O.az=Math.atan2(-f.x,-f.z)+Math.PI;mode='orbit'}
+ applyCam();syncBtns();req()}
+/* ---------- render loop ---------- */
+function frame(t){
+ raf=0;let go=false;
+ if(anim){const k=Math.min(1,(t-anim.t0)/anim.ms),e=ease(k),a=anim.from,b=anim.to;
+  O.tx=a.tx+(b.tx-a.tx)*e;O.ty=a.ty+(b.ty-a.ty)*e;O.tz=a.tz+(b.tz-a.tz)*e;O.d=a.d+(b.d-a.d)*e;O.el=a.el+(b.el-a.el)*e;O.az=a.az+anim.da*e;if(k>=1)anim=null;go=true}
+ if(mode==='walk'){const dt=Math.min(.05,(t-(frame.l||t))/1000)||0,sp=(held.shift?18:6)*dt;
+  const f=new THREE.Vector3(-Math.sin(Wk.yaw)*Math.cos(Wk.pitch),Math.sin(Wk.pitch),-Math.cos(Wk.yaw)*Math.cos(Wk.pitch)),r=new THREE.Vector3(Math.cos(Wk.yaw),0,-Math.sin(Wk.yaw));
+  let mv=false;const m=(k,v,s)=>{if(held[k]){Wk.x+=v.x*s;Wk.y+=v.y*s;Wk.z+=v.z*s;mv=true}};
+  m('f',f,sp);m('b',f,-sp);m('r',r,sp);m('l',r,-sp);m('u',{x:0,y:1,z:0},sp);m('d',{x:0,y:1,z:0},-sp);if(mv)go=true}
+ frame.l=t;
+ if(W>0&&(dirty||go)){applyCam();renderer.render(scene,cam);dirty=false}
+ if(go||anim||(mode==='walk'&&Object.keys(held).some(k=>held[k])))raf=requestAnimationFrame(frame)}
+function size(){const w=$('cs-w'),cw=w.clientWidth,ch=w.clientHeight;if(!renderer||cw<2||ch<2){W=0;return}
+ W=cw;Hh=ch;renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(cw,ch,false);cam.aspect=cw/ch;req()}
+/* ---------- picking ---------- */
+const pb=new Uint8Array(4);
+function pick(x,y){
+ if(W<2)return -1;
+ cam.setViewOffset(W,Hh,Math.floor(x),Math.floor(y),1,1);applyCam();
+ scene.overrideMaterial=pickMat;renderer.setRenderTarget(rt);renderer.setClearColor(0,1);renderer.clear();renderer.render(scene,cam);
+ renderer.readRenderTargetPixels(rt,0,0,1,1,pb);
+ renderer.setRenderTarget(null);renderer.setClearColor(0,0);scene.overrideMaterial=null;cam.clearViewOffset();applyCam();
+ const q=pb[0]+pb[1]*256;return q?q-1:-1}
+function tipFor(u,x,y){const t=$('cs-tip');if(u<0){t.style.display='none';return}t.textContent=H.TY[TI[u]].replace(/^(Concrete|Steel) · /,'$1 · ')+(MK[u]?' · '+MK[u]:'')+' · '+NM[u]+' · '+WF[M[u]].n[STs[u]];t.style.display='block';
+ const w=$('cs-w');t.style.left=Math.min(x+14,w.clientWidth-t.offsetWidth-8)+'px';t.style.top=Math.max(8,y-34)+'px'}
+function select(u,add){
+ if(u<0){if(!add)sel.clear()}else if(add){sel.has(u)?sel.delete(u):sel.add(u)}else{sel.clear();sel.add(u)}
+ if(sel.size&&V.tab)V.tab=0;$('cs-r').classList.remove('shut');refresh(true)}
+/* ---------- input ---------- */
+function wire(){
+ const cv=$('cs-c'),ptr=new Map();let down=null,lastPick=0,pinch=0;
+ cv.addEventListener('contextmenu',e=>e.preventDefault());
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});anim=null;
+  down={x:e.clientX,y:e.clientY,t:performance.now(),moved:0,btn:e.button,shift:e.shiftKey};$('cs-w').focus({preventScroll:true});if(ptr.size===2){const p=[...ptr.values()];pinch=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}});
+ cv.addEventListener('pointermove',e=>{
+  const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+  if(!ptr.has(e.pointerId)){const n=performance.now();if(n-lastPick>80&&loaded){lastPick=n;const u=pick(px,py);if(u!==hover){hover=u;U.uHover.value=u;req()}tipFor(u,px,py)}return}
+  const p=ptr.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;if(down)down.moved+=Math.abs(dx)+Math.abs(dy);
+  if(ptr.size===2){const q=[...ptr.values()],d=Math.hypot(q[0].x-q[1].x,q[0].y-q[1].y);if(pinch){if(mode==='orbit')O.d=Math.max(2,Math.min(1500,O.d*pinch/d));else{const f=new THREE.Vector3();cam.getWorldDirection(f);const s=(d-pinch)*.08;Wk.x+=f.x*s;Wk.y+=f.y*s;Wk.z+=f.z*s}}pinch=d;
+   if(mode==='orbit')panBy(dx/2,dy/2);req();return}
+  tipFor(-1);
+  if(mode==='walk'){Wk.yaw-=dx*.004;Wk.pitch=Math.max(-1.5,Math.min(1.5,Wk.pitch-dy*.004));req();return}
+  if(down&&(down.btn===2||down.btn===1||down.shift||e.shiftKey)){panBy(dx,dy)}else{O.az-=dx*.006;O.el=Math.max(-1.45,Math.min(1.52,O.el+dy*.006))}
+  req()});
+ const up=e=>{const was=ptr.delete(e.pointerId);if(ptr.size<2)pinch=0;if(!was||!down)return;
+  if(down.moved<6&&performance.now()-down.t<600&&down.btn===0&&ptr.size===0){const r=cv.getBoundingClientRect();select(pick(e.clientX-r.left,e.clientY-r.top),e.shiftKey||e.ctrlKey||e.metaKey)}
+  if(!ptr.size)down=null};
+ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('pointerleave',()=>{tipFor(-1);if(hover!==-1){hover=-1;U.uHover.value=-1;req()}});
+ cv.addEventListener('wheel',e=>{e.preventDefault();anim=null;const k=Math.exp(Math.sign(e.deltaY)*Math.min(Math.abs(e.deltaY),120)*.0012);
+  if(mode==='orbit')O.d=Math.max(2,Math.min(1500,O.d*k));else{const f=new THREE.Vector3();cam.getWorldDirection(f);const s=-Math.sign(e.deltaY)*2.5;Wk.x+=f.x*s;Wk.y+=f.y*s;Wk.z+=f.z*s}req()},{passive:false});
+ cv.addEventListener('dblclick',e=>{const r=cv.getBoundingClientRect(),u=pick(e.clientX-r.left,e.clientY-r.top);if(u>=0){select(u,false);focusSel()}});
+ const w=$('cs-w');
+ w.addEventListener('keydown',e=>{if(e.target.id==='cs-q')return;const k=e.key.toLowerCase();
+  const m={w:'f',arrowup:'f',s:'b',arrowdown:'b',a:'l',arrowleft:'l',d:'r',arrowright:'r',q:'d',e:'u',pagedown:'d',pageup:'u'}[k];
+  if(m&&mode==='walk'){held[m]=true;held.shift=e.shiftKey;e.preventDefault();req()}
+  else if(k==='escape'){sel.clear();refresh(true)}else if(k==='f')focusSel()});
+ w.addEventListener('keyup',e=>{const k=e.key.toLowerCase(),m={w:'f',arrowup:'f',s:'b',arrowdown:'b',a:'l',arrowleft:'l',d:'r',arrowright:'r',q:'d',e:'u',pagedown:'d',pageup:'u'}[k];if(m)held[m]=false;if(k==='shift')held.shift=false});
+ w.addEventListener('blur',()=>{for(const k in held)held[k]=false});
+ $('cs-dp').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-hold]');if(!b)return;e.preventDefault();b.setPointerCapture(e.pointerId);held[b.dataset.hold]=true;req()});
+ const rel=e=>{const b=e.target.closest('[data-hold]');if(b)held[b.dataset.hold]=false};$('cs-dp').addEventListener('pointerup',rel);$('cs-dp').addEventListener('pointercancel',rel);
+ // slider
+ const tr=$('cs-sl');let drag=false;
+ const setClip=f=>{V.clip=Math.max(0,Math.min(1,f));const lo=lvGlob[0],hi=lvGlob[1];const off=V.clip>.985;U.uClip.value=off?1e9:lo+(hi-lo)*V.clip;$('cs-th').style.left=V.clip*100+'%';$('cs-so').textContent=off?'off':'RL '+(lo+(hi-lo)*V.clip+RL).toFixed(1)+' m';req()};
+ const mv=e=>{const r=tr.getBoundingClientRect();setClip((e.clientX-r.left)/r.width)};
+ tr.addEventListener('pointerdown',e=>{drag=true;tr.setPointerCapture(e.pointerId);mv(e)});tr.addEventListener('pointermove',e=>{if(drag)mv(e)});tr.addEventListener('pointerup',()=>{drag=false});
+ tr.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')setClip(V.clip-.03);if(e.key==='ArrowRight')setClip(V.clip+.03)});tr.tabIndex=0;
+ setClip(1);setClip.f=setClip;wire.setClip=setClip;
+ // search
+ const q=$('cs-q'),res=$('cs-res');let hits=[],idx=null;
+ q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(hits.length)go(hits[0])}if(e.key==='Escape'){q.textContent='';res.hidden=true}});
+ q.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,(e.clipboardData.getData('text')||'').replace(/\s+/g,' '))});
+ q.addEventListener('input',()=>{const t=q.textContent.toLowerCase().trim();if(!t){res.hidden=true;return}
+  if(!idx){idx=new Array(N);for(let u=0;u<N;u++)idx[u]=(MK[u]+' '+NM[u]+' '+PCD[u]+' '+H.LV[LI[u]]+' '+H.TY[TI[u]]+' '+SL[BI[u]]).toLowerCase()}
+  const ws=t.split(/\s+/);hits=[];for(let u=0;u<N&&hits.length<10;u++){if(!V.mdl[M[u]])continue;let ok=true;for(const w of ws)if(idx[u].indexOf(w)<0){ok=false;break}if(ok)hits.push(u)}
+  res.innerHTML=hits.length?hits.map(u=>'<button type="button" data-hit="'+u+'">'+esc((MK[u]?MK[u]+' · ':'')+NM[u])+'<small>'+esc(H.TY[TI[u]]+' · '+(PCD[u]||H.LV[LI[u]]))+'</small></button>').join(''):'<button type="button" disabled>No match</button>';res.hidden=false});
+ res.addEventListener('click',e=>{const b=e.target.closest('[data-hit]');if(b)go(+b.dataset.hit)});
+ function go(u){res.hidden=true;V.hT.delete(TI[u]);V.hL.delete(LI[u]);V.hB.delete(BI[u]);V.bk=[1,1,1];select(u,false);refresh();focusSel()}
+ new ResizeObserver(size).observe(w);
+}
+function panBy(dx,dy){const s=2*O.d*Math.tan(cam.fov*Math.PI/360)/Math.max(1,Hh);
+ const r=new THREE.Vector3(Math.cos(O.az),0,-Math.sin(O.az)),u=new THREE.Vector3().crossVectors(new THREE.Vector3(-Math.sin(O.az)*Math.cos(O.el),-Math.sin(O.el),-Math.cos(O.az)*Math.cos(O.el)),r).normalize().negate();
+ // camera right (r) and camera up (u)
+ O.tx+=(-dx*r.x+dy*u.x)*s;O.ty+=(dy*u.y)*s;O.tz+=(-dx*r.z+dy*u.z)*s}
+/* ---------- clicks on panels ---------- */
+function clicks(){
+ sec.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
+  if(a==='pl')$('cs-l').classList.toggle('shut');
+  else if(a==='pr')$('cs-r').classList.toggle('shut');
+  else if(a==='view')view(v);
+  else if(a==='cam')setCam(v);
+  else if(a==='col'){V.col=v;saveView();refresh()}
+  else if(a==='fast'){V.fast=!V.fast;saveView();paint();syncBtns()}
+  else if(a==='iso'){V.iso=!V.iso;refresh(true)}
+  else if(a==='tab'){V.tab=+v;rbody()}
+  else if(a==='mdl'){V.mdl[+b.dataset.m]=+v;V.hT.clear();V.hL.clear();V.hB.clear();refresh()}
+  else if(a==='ft'){const s=V['h'+b.dataset.k];if(b.dataset.k==='K')V.bk[+v]=V.bk[+v]?0:1;else{s.has(+v)?s.delete(+v):s.add(+v)}refresh()}
+  else if(a==='fall'){const k=b.dataset.k,all=+v;if(k==='T'){V.hT.clear();if(!all)typeRows().forEach(r=>V.hT.add(r.i))}else if(k==='L'){V.hL.clear();if(!all)lvOrder.forEach(i=>V.hL.add(i))}else{V.hB.clear();if(!all)bayList.forEach(i=>V.hB.add(i))}refresh()}
+  else if(a==='solo')solo(b.dataset.k,+v);
+  else if(a==='set'){const L=[...sel];if(L.length)setSt(L,+v)}
+  else if(a==='step'){const u=[...sel][0],n=WF[M[u]].n.length,s=Math.max(0,Math.min(n-1,STs[u]+ +v));setSt([...sel],s)}
+  else if(a==='clr'){sel.clear();refresh(true)}
+  else if(a==='bulk'){const L=visList(),s=+v;if(!canEdit())return toast('View-only account: you cannot change data.');
+   if(confirm('Set '+L.length.toLocaleString()+' visible elements to "'+WF[M[L[0]]].n[s]+'"?'))setSt(L,s)}
+  else if(a==='setup'){if(!canEdit())return toast('View-only account: you cannot change data.');const p=v.split(':').map(Number);if(arm!==v){arm=v;rbody();setTimeout(()=>{if(arm===v){arm=null;rbody()}},4000);return}arm=null;const L=[];for(let u=0;u<N;u++)if(M[u]===p[0])L.push(u);setSt(L,p[1],true)}
+  else if(a==='nstep'){V.step=+v;rbody()}
+  else if(a==='nd'){if(!canEdit())return toast('View-only account: you cannot change data.');const p=v.split(',');S.al[+p[0]]=Math.round((S.al[+p[0]]+V.step*+p[1])*1000)/1000;save();nudge();rbody()}
+  else if(a==='nreset'){if(!canEdit())return;S.al=[0,0,0];save();nudge();rbody()}
+  else if(a==='csv')csv()});
+ sec.addEventListener('dblclick',e=>{const b=e.target.closest('[data-act=ft]');if(b)solo(b.dataset.k,+b.dataset.v)});
+ document.addEventListener('click',e=>{if(!e.target.closest('.qs'))$('cs-res').hidden=true})}
+function solo(k,i){
+ if(k==='T'){V.hT=new Set(typeRows().map(r=>r.i).filter(x=>x!==i))}
+ else if(k==='L'){V.hL=new Set(lvOrder.filter(x=>x!==i));if(V.mdl[0]!==1)V.mdl[0]=1;V.mdl[1]=V.mdl[1]?2:0}
+ else if(k==='B'){V.hB=new Set(bayList.filter(x=>x!==i));if(V.mdl[1]!==1)V.mdl[1]=1;V.mdl[0]=V.mdl[0]?2:0}
+ else if(k==='K'){V.bk=[0,0,0];V.bk[i]=1}
+ refresh();view('fit')}
+function csv(){
+ const rows=[['Model','Type','Level','Grid bay','Mark','Profile / name','Position code','Quantity','Unit','Status','Last updated','Target finish']];
+ for(let u=0;u<N;u++)rows.push([MN[M[u]],H.TY[TI[u]],H.LV[LI[u]],SL[BI[u]],MK[u],NM[u],PCD[u],M[u]?(Q[u]/1000).toFixed(3):Q[u].toFixed(3),M[u]?'t':'m3',WF[M[u]].n[STs[u]],S.dt[GID[u]]||'',tgFin(u)]);
+ const t=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='CSA_status_'+today()+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+/* ---------- schedule page ---------- */
+function sched(){
+ const box=$('cs-sch');if(!loaded){box.innerHTML='<p class="note">Loading the model…</p>';return}
+ const t=today(),byL={},byB={};
+ for(let u=0;u<N;u++){const o=M[u]?(byB[BI[u]]||(byB[BI[u]]={w:0,d:0,n:0})):(byL[LI[u]]||(byL[LI[u]]={w:0,d:0,n:0}));const w=wt(u);o.w+=w;o.d+=w*WF[M[u]].w[STs[u]];o.n++}
+ let late=0,soon=0,done=0,rows=0;
+ const tbl=(title,k,order,by,nm)=>{let h='<h3>'+title+'</h3><div style="overflow-x:auto"><table class="cst"><tr><th>'+(k==='L'?'Level':'Grid bay')+'</th><th>Elements</th><th>Progress</th><th>Target start</th><th>Target finish</th><th>Status</th><th></th></tr>';
+  order.forEach(i=>{const o=by[i];if(!o)return;const p=o.w?Math.round(o.d/o.w*100):0,key=k+':'+nm(i),fin=S.tg[key+'|f']||'',st=schState(p,fin);rows++;if(st==='late')late++;if(st==='soon')soon++;if(st==='done')done++;
+   const lab={done:'Complete',late:'Late',soon:'Due soon',ok:'On track',none:'No date'}[st];
+   h+='<tr><td>'+esc(nm(i))+'</td><td>'+o.n.toLocaleString()+'</td><td><div class="bar" style="width:120px"><u style="width:'+p+'%;background:var(--ok)"></u></div> '+p+'%</td><td><input type="date" id="tg-'+k+i+'s" data-tg="'+esc(key)+'|s" value="'+esc(S.tg[key+'|s']||'')+'"></td><td><input type="date" id="tg-'+k+i+'f" data-tg="'+esc(key)+'|f" value="'+esc(fin)+'"></td><td><span class="spill" style="--c:'+SCH[st]+'">'+lab+'</span></td><td><button type="button" data-open="'+k+':'+i+'">View in 3D</button></td></tr>'});
+  return h+'</table></div>'};
+ const body=tbl('Concrete structure, by level','L',lvOrder,byL,i=>H.LV[i])+tbl('Steel gantry, by grid bay','B',bayList,byB,i=>SL[i]);
+ box.innerHTML='<p class="note"><b>'+rows+'</b> rows · <span style="color:'+SCH.late+'">'+late+' late</span> · '+soon+' due within 7 days · '+done+' complete. Today is '+t+'. Dates are saved for everyone. The colour mode <b>Schedule</b> on the 3D page paints late items red.</p>'+body}
+$('pd').addEventListener('change',e=>{const i=e.target.closest('[data-tg]');if(!i)return;if(!canEdit()){toast('View-only account: you cannot change data.');return}
+ if(i.value)S.tg[i.dataset.tg]=i.value;else delete S.tg[i.dataset.tg];save();sched();paint()});
+$('pd').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const p=b.dataset.open.split(':');pending={k:p[0],i:+p[1]};const h=p[0]==='L'?'#csa-conc':'#csa-steel';if(location.hash===h){route()}else location.hash=h});
+/* ---------- mode / routing ---------- */
+function setMode(k,first){
+ const m=MODES[k];V.mode=k;V.mdl=m.mdl.slice();V.hT.clear();V.hL.clear();V.hB.clear();V.bk=[1,1,1];
+ $('cs-h').textContent=m.h;$('cs-sub').textContent=m.s;
+ if(loaded){refresh();setTimeout(()=>view('iso'),first?0:30)}}
+function route(){
+ const h=location.hash;
+ if(h==='#sched-csa'){if(!loaded&&!loading&&THREEok)load();else sched();return}
+ const k=h==='#csa-steel'?'steel':h==='#csa-conc'?'conc':h==='#csa'?'all':null;
+ if(!k){return}
+ if(!THREEok){$('cs-ld').innerHTML='<b>3D engine not loaded</b><span>The three.js library could not be downloaded. Check your internet connection and reload.</span>';return}
+ if(V.mode!==k||!loaded)setMode(k);
+ if(!loaded&&!loading)load();
+ requestAnimationFrame(()=>{size();req()});
+ if(pending&&loaded){const p=pending;pending=null;setTimeout(()=>solo(p.k,p.i),90)}}
+async function load(){
+ loading=true;
+ try{
+  const md=parse(await fetchBin());boot(md);initGL(md);
+  if(!renderer.capabilities.isWebGL2&&!renderer.extensions.has('OES_standard_derivatives'))throw new Error('This browser does not support the required 3D features.');
+  lvGlob=[1e9,-1e9];for(let u=0;u<N;u++){lvGlob[0]=Math.min(lvGlob[0],BB[u*6+1]);lvGlob[1]=Math.max(lvGlob[1],BB[u*6+4])}
+  clicks();wire();loaded=true;$('cs-pb').style.width='100%';
+  setMode(V.mode,true);size();
+  const l=shownList(),b=bboxOf(l);if(b){const cx=(b[0]+b[3])/2,cy=(b[1]+b[4])/2,cz=(b[2]+b[5])/2,r=Math.hypot(b[3]-b[0],b[4]-b[1],b[5]-b[2])/2;Object.assign(O,{tx:cx,ty:cy,tz:cz,d:r*5,az:2.4,el:.9});applyCam();req();setTimeout(()=>view('iso'),60)}
+  setTimeout(()=>{$('cs-ld').style.display='none'},120);if(location.hash==='#sched-csa')sched();if(pending){const p=pending;pending=null;setTimeout(()=>solo(p.k,p.i),400)}
+  if(window.matchMedia('(max-width:900px)').matches){$('cs-l').classList.add('shut');$('cs-r').classList.add('shut')}
+ }catch(err){console.error(err);$('cs-ld').innerHTML='<b>Could not load the 3D model</b><span>'+esc(err.message||err)+'</span>';loading=false}}
+addEventListener('hashchange',route);route();
+})();
 </script>
