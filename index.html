@@ -174,6 +174,22 @@ header,nav,#bar,#gate,#toast,#gbar,dialog,#legclr,button{display:none!important}
 #pd .bar u{display:block;height:100%;text-decoration:none}
 #pd .spill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);border:1px solid var(--c)}
 #pd button{margin:0;padding:3px 10px;font-size:12px}
+
+#pc .tl{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));padding:8px 14px 18px;z-index:6}
+#pc .tl[hidden]{display:none}
+#pc .tl1{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px}
+#pc .tl .tlt{font-weight:600}
+#pc .tl output{margin-left:auto;color:var(--mute);font-variant-numeric:tabular-nums}
+#pc .tl output b{color:var(--ink)}
+#pc .tl button{font:inherit;font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--gl);background:transparent;color:var(--ink);cursor:pointer}
+#pc .tl button.on{background:var(--card);box-shadow:0 1px 3px rgba(8,16,32,.18)}
+#pc .tr2{position:relative;height:26px;margin-top:6px;touch-action:none;cursor:pointer}
+#pc .tr2::before{content:'';position:absolute;left:0;right:0;top:6px;height:4px;border-radius:2px;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+#pc .tr2 i{position:absolute;top:6px;width:1px;height:10px;background:color-mix(in srgb,var(--ink) 35%,transparent)}
+#pc .tr2 i span{position:absolute;top:11px;left:-12px;font-style:normal;font-size:10px;color:var(--mute)}
+#pc .th2{position:absolute;top:0;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;border:1px solid rgba(0,0,0,.2);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+#pc .lg{bottom:150px}
+@media(max-width:900px){#pc .tl{bottom:70px}}
 nav .gi .gi{background:rgba(0,0,0,.2)}nav .gi .gh{padding:9px 16px 9px 30px;font-size:13px}nav .gi .gi a{padding-left:54px}
 </style>
 <!-- ===== LOGIN + ROLES (Supabase) ===== -->
@@ -455,7 +471,7 @@ button#goB:not(:disabled){background:var(--B);border-color:var(--B);color:#111}
 <div class="seg"><button type="button" data-act="view" data-v="iso">Iso</button><button type="button" data-act="view" data-v="top">Top</button><button type="button" data-act="view" data-v="front">Front</button><button type="button" data-act="view" data-v="side">Side</button><button type="button" data-act="view" data-v="fit">Fit</button></div>
 <div class="seg"><button type="button" data-act="cam" data-v="orbit" class="on">Orbit</button><button type="button" data-act="cam" data-v="walk">Eye view</button></div>
 <span class="vsep"></span>
-<div class="seg"><button type="button" data-act="col" data-v="type" class="on">Type</button><button type="button" data-act="col" data-v="status">Status</button><button type="button" data-act="col" data-v="level">Level</button><button type="button" data-act="col" data-v="sched">Schedule</button></div>
+<div class="seg"><button type="button" data-act="col" data-v="type" class="on">Type</button><button type="button" data-act="col" data-v="status">Status</button><button type="button" data-act="col" data-v="level">Level</button><button type="button" data-act="col" data-v="sched">Schedule</button><button type="button" data-act="col" data-v="cast">Cast date</button></div>
 <button type="button" data-act="fast" title="Bolts, nuts and washers (simplified)">Bolts</button>
 <button type="button" data-act="iso" title="Fade everything except the selection">Isolate</button>
 <div class="sl"><span>Cut</span><div class="tr" id="cs-sl" role="slider" aria-label="Horizontal section cut"><div class="th" id="cs-th"></div></div><output id="cs-so">off</output></div>
@@ -463,6 +479,7 @@ button#goB:not(:disabled){background:var(--B);border-color:var(--B);color:#111}
 <button type="button" data-act="csv" title="Download status as CSV">⤓ CSV</button>
 <button type="button" data-act="pr" title="Show or hide the details panel">ⓘ Details</button>
 </div>
+<div class="tl gl" id="cs-tl" hidden><div class="tl1"><span class="tlt">Cast history</span><div class="seg"><button type="button" data-act="tu" data-v="w" class="on">Week</button><button type="button" data-act="tu" data-v="m">Month</button></div><button type="button" data-act="tn" data-v="-1" title="Previous">◀</button><button type="button" data-act="tp" id="cs-tlp" title="Play">▶</button><button type="button" data-act="tn" data-v="1" title="Next">▶|</button><button type="button" data-act="tl-live">Live</button><output id="cs-tlo"></output></div><div class="tr2" id="cs-tt" role="slider" aria-label="Cast date"><div id="cs-tk"></div><div class="th2" id="cs-tth"></div></div></div>
 <div class="tip" id="cs-tip"></div>
 <div class="ld" id="cs-ld"><b>Loading 3D model…</b><div class="pb"><u id="cs-pb"></u></div><span id="cs-lm">Concrete structure and steel gantry, about 6 MB.</span></div>
 </div></section>
@@ -684,7 +701,7 @@ gdraw();})();
 (function(){
 'use strict';
 const DEMO=false;                       // preview build only: shows made-up progress so the colours can be reviewed
-const KEY='csa-v1',URL_BIN='csa_model.bin',RL=33.8;
+const KEY='csa-v1',URL_BIN='csa_model.bin',URL_CAST='csa_cast.json',RL=33.8;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sec=$('pc');if(!sec)return;
@@ -708,9 +725,10 @@ const MODES={all:{h:'CSA · 3D overview',s:'Concrete structure and steel gantry 
 let S={st:{},dt:{},al:[0,0,0],tg:{}};
 try{const r=window.DB&&DB.get(KEY);if(r){const o=JSON.parse(r);S=Object.assign(S,o);if(!Array.isArray(S.al)||S.al.length!==3)S.al=[0,0,0];if(!S.tg||typeof S.tg!=='object')S.tg={}}}catch(e){}
 function save(){try{DB.set(KEY,JSON.stringify(S))}catch(e){}}
-const V={mode:'all',mdl:[1,1],hT:new Set(),hL:new Set(),hB:new Set(),bk:[1,1,1],fast:false,col:'type',iso:false,clip:1,tab:0,step:.1};
+const V={mode:'all',mdl:[1,1],hT:new Set(),hL:new Set(),hB:new Set(),bk:[1,1,1],fast:false,col:'type',iso:false,clip:1,tab:0,step:.1,asat:null,tu:'w',play:0};
 try{const p=JSON.parse(lsGet('cgk1:csa:view')||'{}');if(p.col)V.col=p.col;if(p.fast)V.fast=!!p.fast}catch(e){}
 const saveView=()=>lsSet('cgk1:csa:view',JSON.stringify({col:V.col,fast:V.fast}));
+let CD=null,CZ=null,CSH=null,DMIN=0,DMAX=0,NCAST=0;
 let H=null,N=0,M,TI,LI,BI,Q,GID,NM,MK,PCD,STs,BB,SL;
 const sel=new Set();let hover=-1,loaded=false,loading=false,mode='orbit';
 let THREEok=typeof THREE!=='undefined';
@@ -798,12 +816,19 @@ function vis(u){
  const m=M[u],ms=V.mdl[m];if(!ms)return 0;
  if(V.hT.has(TI[u])||V.hL.has(LI[u])||(m===1&&V.hB.has(BI[u]))||!V.bk[bucket(u)])return 0;
  if(ms===2)return 64;
+ if(V.asat!==null&&m===0){if(CD&&CD[u]){if(CD[u]>V.asat)return 0}else return 64}
  if(V.iso&&sel.size&&!sel.has(u))return 64;
  return sel.has(u)?255:200}
 function tgFin(u){return (M[u]?S.tg['B:'+SL[BI[u]]+'|f']:S.tg['L:'+H.LV[LI[u]]+'|f'])||''}
 const SCH={done:'#22a06b',late:'#e5484d',soon:'#f5a524',ok:'#3b82f6',none:'#9aa3b2'};
 function schState(prog,fin){if(prog>=100)return 'done';if(!fin)return 'none';const d=Math.round((new Date(fin+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5);return d<0?'late':d<=7?'soon':'ok'}
-function colOf(u){if(V.col==='sched'){const f=tgFin(u);return SCH[bucket(u)===2?'done':schState(0,f)]}return V.col==='status'?WF[M[u]].c[STs[u]]:V.col==='level'?lvCol[LI[u]]:typeCol[TI[u]]}
+const MC=['#6366f1','#0ea5e9','#14b8a6','#84cc16','#f59e0b','#ef4444','#a855f7','#ec4899','#64748b','#10b981','#f97316','#3b82f6'];
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dayN=s=>Math.round(Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))/864e5);
+const dayS=n=>new Date(n*864e5).toISOString().slice(0,10);
+const dayL=n=>{const d=new Date(n*864e5);return d.getUTCDate()+' '+MON[d.getUTCMonth()]+' '+d.getUTCFullYear()};
+function colOf(u){if(V.col==='cast'){if(M[u]||!CD||!CD[u])return '#9aa3b2';return MC[new Date(CD[u]*864e5).getUTCMonth()%12]}
+if(V.col==='sched'){const f=tgFin(u);return SCH[bucket(u)===2?'done':schState(0,f)]}return V.col==='status'?WF[M[u]].c[STs[u]]:V.col==='level'?lvCol[LI[u]]:typeCol[TI[u]]}
 let VIS;
 function paint(){
  const d=tab.image.data;VIS=VIS||new Uint8Array(N);
@@ -852,7 +877,7 @@ function selPanel(){
   h='<div class="dh"><small>'+esc(H.TY[TI[u]])+'</small><b>'+esc((MK[u]?MK[u]+' · ':'')+NM[u])+'</b></div><dl>'+
   dd('Level',esc(H.LV[LI[u]]))+(BI[u]?dd('Grid bay',esc(SL[BI[u]])):'')+(PCD[u]?dd('Position',esc(PCD[u])):'')+
   dd(m?'Weight':'Volume',m?(Q[u]?Q[u].toLocaleString('en',{maximumFractionDigits:1})+' kg':'—'):Q[u].toLocaleString('en',{maximumFractionDigits:2})+' m³')+
-  dd('Height (RL)',((BB[u*6+1]+BB[u*6+4])/2+RL+(m?S.al[1]:0)).toFixed(2)+' m')+(S.dt[GID[u]]?dd('Updated',esc(S.dt[GID[u]])):'')+'</dl><h4>Status</h4>'+stepper(L,true);return h}
+  dd('Height (RL)',((BB[u*6+1]+BB[u*6+4])/2+RL+(m?S.al[1]:0)).toFixed(2)+' m')+(S.dt[GID[u]]?dd('Updated',esc(S.dt[GID[u]])):'')+(CD&&CD[u]?dd('Scheduled cast',esc(dayL(CD[u])))+dd('Pour',esc(CSH[u]+' · '+CZ[u])):'')+'</dl>'+(CD&&CD[u]?'<div class="nav2"><button type="button" data-act="pour">Select whole pour ('+CSH[u]+', '+esc(dayL(CD[u]))+')</button></div>':'')+'<h4>Status</h4>'+stepper(L,true);return h}
  const m0=M[L[0]],same=L.every(u=>M[u]===m0);
  h='<div class="dh"><small>Multiple</small><b>'+L.length.toLocaleString()+' elements selected</b></div>';
  if(same){h+='<dl>'+dd('Quantity',fmt(L.reduce((s,u)=>s+qty(u),0),m0))+'</dl><h4>Set all to</h4>'+stepper(L,false)}
@@ -861,7 +886,7 @@ function selPanel(){
 function setupH(){
  if(!canEdit())return '';
  const b=(k,t)=>'<button type="button" data-act="setup" data-v="'+k+'" class="'+(arm===k?'pri':'')+'">'+(arm===k?'Tap again to confirm':t)+'</button>';
- return '<h4>Quick setup</h4><p class="note">Project almost done? Mark everything complete in one step, then lower the unfinished items one by one or by level and bay.</p><div class="nav2" style="flex-direction:column">'+b('0:4','Mark all concrete complete')+b('1:5','Mark all steel complete')+b('0:0','Reset all concrete to not started')+b('1:0','Reset all steel to not started')+'</div>'}
+ return '<h4>Quick setup</h4><p class="note">Project almost done? Mark everything complete in one step (or only what the cast schedule says is poured, up to the timeline date or today), then lower the unfinished items one by one or by level and bay.</p><div class="nav2" style="flex-direction:column">'+(CD?b('cast','Mark cast per schedule as Poured'):'')+b('0:4','Mark all concrete complete')+b('1:5','Mark all steel complete')+b('0:0','Reset all concrete to not started')+b('1:0','Reset all steel to not started')+'</div>'}
 function alignH(){
  const st=V.step,l=x=>(x>0?'+':'')+x.toFixed(2);
  return '<h4>Steel alignment</h4><p class="note">The steel file and concrete file have different origins. The steel is placed so its anchor bolts sit on the roof beams. Offset now: X '+l(S.al[0])+' · up '+l(S.al[1])+' · Z '+l(S.al[2])+' m.</p>'+(canEdit()?
@@ -886,6 +911,7 @@ function legend(){
  let r=[];
  if(V.col==='type')r=typeRows().map(t=>[typeCol[t.i],t.n.replace(/^(Concrete|Steel) · /,(m,a)=>a+' · ')]);
  else if(V.col==='status'){[0,1].filter(m=>V.mdl[m]).forEach(m=>WF[m].n.forEach((n,i)=>r.push([WF[m].c[i],(V.mdl[0]&&V.mdl[1]?MN[m].split(' ')[0]+' · ':'')+n])))}
+ else if(V.col==='cast'){const ms=new Set();if(CD)for(let u=0;u<N;u++)if(CD[u])ms.add(new Date(CD[u]*864e5).getUTCMonth());r=[...ms].sort((a,b)=>a-b).map(m=>[MC[m%12],'Cast '+MON[m]]).concat([['#9aa3b2','No cast date (steel or not in schedule)']])}
  else if(V.col==='sched')r=[[SCH.done,'Complete'],[SCH.late,'Late: target date passed'],[SCH.soon,'Due within 7 days'],[SCH.ok,'On track'],[SCH.none,'No target date']];
  else r=lvOrder.slice(0,6).map(i=>[lvCol[i],H.LV[i]]).concat([['#9aa3b2','… colours repeat by level']]);
  $('cs-lg').innerHTML=r.map(x=>'<div class="li"><i class="sw" style="background:'+x[0]+'"></i>'+esc(x[1])+'</div>').join('');$('cs-lg').style.display=r.length?'flex':'none'}
@@ -1030,6 +1056,14 @@ function clicks(){
   else if(a==='clr'){sel.clear();refresh(true)}
   else if(a==='bulk'){const L=visList(),s=+v;if(!canEdit())return toast('View-only account: you cannot change data.');
    if(confirm('Set '+L.length.toLocaleString()+' visible elements to "'+WF[M[L[0]]].n[s]+'"?'))setSt(L,s)}
+  else if(a==='tu'){V.tu=v;if(V.asat!==null){const s=stops();let b=s[0];s.forEach(x=>{if(Math.abs(x-V.asat)<Math.abs(b-V.asat))b=x});V.asat=b;refresh()}tlUi()}
+  else if(a==='tn'){const t=tlStep(+v);if(v==='live')tlSet(null);else if(t!==null)tlSet(t);else tlSet(null)}
+  else if(a==='tl-live')tlSet(null);
+  else if(a==='tp')tlPlay();
+  else if(a==='pour'){const u=[...sel][0];if(CD&&CD[u]){sel.clear();for(let k=0;k<N;k++)if(CD[k]===CD[u]&&CZ[k]===CZ[u]&&CSH[k]===CSH[u])sel.add(k);refresh();toast(sel.size.toLocaleString()+' elements in this pour selected')}}
+  else if(a==='setup'&&v==='cast'){if(!canEdit())return toast('View-only account: you cannot change data.');if(arm!==v){arm=v;rbody();setTimeout(()=>{if(arm===v){arm=null;rbody()}},4000);return}arm=null;
+   const lim=V.asat!==null?V.asat:dayN(today());let n=0;for(let u=0;u<N;u++){if(M[u]||!CD||!CD[u]||CD[u]>lim)continue;if(STs[u]<3){STs[u]=3;S.st[GID[u]]=3;n++}if(STs[u]>=3)S.dt[GID[u]]=dayS(CD[u])}
+   save();refresh();toast(n.toLocaleString()+' elements set to Poured with their scheduled cast date')}
   else if(a==='setup'){if(!canEdit())return toast('View-only account: you cannot change data.');const p=v.split(':').map(Number);if(arm!==v){arm=v;rbody();setTimeout(()=>{if(arm===v){arm=null;rbody()}},4000);return}arm=null;const L=[];for(let u=0;u<N;u++)if(M[u]===p[0])L.push(u);setSt(L,p[1],true)}
   else if(a==='nstep'){V.step=+v;rbody()}
   else if(a==='nd'){if(!canEdit())return toast('View-only account: you cannot change data.');const p=v.split(',');S.al[+p[0]]=Math.round((S.al[+p[0]]+V.step*+p[1])*1000)/1000;save();nudge();rbody()}
@@ -1079,10 +1113,37 @@ function route(){
  if(!loaded&&!loading)load();
  requestAnimationFrame(()=>{size();req()});
  if(pending&&loaded){const p=pending;pending=null;setTimeout(()=>solo(p.k,p.i),90)}}
+async function loadCast(){
+ try{const r=await fetch(URL_CAST);if(!r.ok)return;const o=await r.json();CD=new Int32Array(N);CZ=new Array(N).fill('');CSH=new Array(N).fill('');DMIN=1e9;DMAX=0;NCAST=0;
+  for(let u=0;u<N;u++){const c=o[GID[u]];if(!c)continue;const d=dayN(c[0]);CD[u]=d;CSH[u]=c[1];CZ[u]=c[2];NCAST++;DMIN=Math.min(DMIN,d);DMAX=Math.max(DMAX,d)}
+  if(!NCAST)CD=null;else tlInit()}catch(e){console.warn('cast schedule not loaded',e)}}
+function stops(){const s=[];if(V.tu==='m'){let d=new Date(DMIN*864e5);let y=d.getUTCFullYear(),m=d.getUTCMonth();for(;;){const e=Math.round(Date.UTC(y,m+1,0)/864e5);s.push(Math.min(e,DMAX));if(e>=DMAX)break;m++;if(m>11){m=0;y++}}}
+ else{let d=DMIN+((7-((DMIN+3)%7))%7);// first Sunday on or after first cast
+  if(d<DMIN)d+=7;for(;d<DMAX;d+=7)s.push(d);s.push(DMAX)}return s}
+function tlSet(d){V.asat=d;if(d!==null&&V.col==='type'){V.col='cast';saveView()}refresh();tlUi()}
+function tlUi(){const on=V.asat!==null;$('cs-tl').classList.toggle('act',on);
+ let n=0;if(on)for(let u=0;u<N;u++)if(CD[u]&&CD[u]<=V.asat)n++;
+ $('cs-tlo').innerHTML=on?'<b>'+dayL(V.asat)+'</b> · '+n.toLocaleString()+' of '+NCAST.toLocaleString()+' elements cast':'<b>Live</b> · all elements shown';
+ $('cs-tth').style.left=(on?(V.asat-DMIN)/Math.max(1,DMAX-DMIN)*100:100)+'%';
+ [...$('cs-tl').querySelectorAll('[data-act=tu]')].forEach(b=>b.classList.toggle('on',b.dataset.v===V.tu));
+ $('cs-tlp').textContent=V.play?'❚❚':'▶'}
+function tlStep(dir){const s=stops();if(V.asat===null&&dir>0)return s[0];const c=V.asat===null?DMAX+1:V.asat;let t=null;
+ if(dir>0){t=s.find(x=>x>c);if(t===undefined)t=null}else{const p=s.filter(x=>x<c);t=p.length?p[p.length-1]:s[0]}
+ return t}
+function tlPlay(){if(V.play){clearInterval(V.play);V.play=0;tlUi();return}
+ if(V.asat===null||V.asat>=DMAX)V.asat=DMIN-1;
+ V.play=setInterval(()=>{const t=tlStep(1);if(t===null||t>=DMAX){tlSet(DMAX);clearInterval(V.play);V.play=0;tlUi();return}tlSet(t)},V.tu==='m'?1100:700);tlSet(tlStep(1)||DMAX)}
+function tlInit(){$('cs-tl').hidden=false;tlUi();
+ const tr=$('cs-tt');let dr=false;const mv=e=>{const r=tr.getBoundingClientRect();const f=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));if(f>.985){tlSet(null);return}
+  const d=DMIN+f*(DMAX-DMIN);const s=stops();let b=s[0];s.forEach(x=>{if(Math.abs(x-d)<Math.abs(b-d))b=x});tlSet(b)};
+ tr.addEventListener('pointerdown',e=>{dr=true;tr.setPointerCapture(e.pointerId);if(V.play){clearInterval(V.play);V.play=0}mv(e)});tr.addEventListener('pointermove',e=>{if(dr)mv(e)});tr.addEventListener('pointerup',()=>{dr=false});
+ // month ticks
+ let h='';for(let d=DMIN;d<=DMAX;d++){const x=new Date(d*864e5);if(x.getUTCDate()===1)h+='<i style="left:'+((d-DMIN)/Math.max(1,DMAX-DMIN)*100)+'%"><span>'+MON[x.getUTCMonth()]+'</span></i>'}
+ $('cs-tk').innerHTML=h}
 async function load(){
  loading=true;
  try{
-  const md=parse(await fetchBin());boot(md);initGL(md);
+  const md=parse(await fetchBin());boot(md);await loadCast();initGL(md);
   if(!renderer.capabilities.isWebGL2&&!renderer.extensions.has('OES_standard_derivatives'))throw new Error('This browser does not support the required 3D features.');
   lvGlob=[1e9,-1e9];for(let u=0;u<N;u++){lvGlob[0]=Math.min(lvGlob[0],BB[u*6+1]);lvGlob[1]=Math.max(lvGlob[1],BB[u*6+4])}
   clicks();wire();loaded=true;$('cs-pb').style.width='100%';
